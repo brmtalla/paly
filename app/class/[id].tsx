@@ -22,6 +22,7 @@ import { useClassStore } from '../../src/stores/classStore';
 import { useNoteStore } from '../../src/stores/noteStore';
 import { useStudyStore } from '../../src/stores/studyStore';
 import { useAuthStore } from '../../src/stores/authStore';
+import { useAsyncAction } from '../../src/hooks/useAsyncAction';
 import { supabase } from '../../src/lib/supabase';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -70,7 +71,10 @@ export default function ClassDetailScreen() {
     }
   }, [fetchNotes, fetchSynthesizedContent, fetchUploads, id, profile?.id]);
 
-  const handleUploadSlides = async () => {
+  // Guarded: `isUploading` is not set until the document picker closes, so an
+  // unguarded button stays live for the whole time the sheet is up — and two
+  // taps meant the same deck was uploaded and synthesised twice.
+  const [handleUploadSlides, uploadBusy] = useAsyncAction(async () => {
     try {
       const result = await DocumentPicker.getDocumentAsync({
         type: [
@@ -107,9 +111,9 @@ export default function ClassDetailScreen() {
     } finally {
       setIsUploading(false);
     }
-  };
+  });
 
-  const handleSynthesizeUpload = async (upload: any) => {
+  const [handleSynthesizeUpload, isSynthesizing] = useAsyncAction(async (upload: any) => {
     if (!profile?.id || !id) return;
     setSynthesizingUploadId(upload.id);
     try {
@@ -145,9 +149,9 @@ export default function ClassDetailScreen() {
     } finally {
       setSynthesizingUploadId(null);
     }
-  };
+  });
 
-  const handleRequestChunk = async (spendPoints = false) => {
+  const requestChunk = async (spendPoints = false) => {
     if (!profile?.id || !id) return;
     setRequestingChunk(true);
     try {
@@ -162,7 +166,7 @@ export default function ClassDetailScreen() {
           { text: 'Cancel', style: 'cancel' },
           {
             text: `Spend ${result.pointsCost} pts`,
-            onPress: () => handleRequestChunk(true),
+            onPress: () => requestChunk(true),
           },
         ]);
       } else if (result?.error === 'pro_required') {
@@ -184,6 +188,10 @@ export default function ClassDetailScreen() {
       setRequestingChunk(false);
     }
   };
+
+  // Each request burns a weekly slot or Paly Points, so a stray double tap is
+  // expensive. The retry inside the limit alert calls `requestChunk` directly.
+  const [handleRequestChunk] = useAsyncAction(requestChunk);
 
   const handleDeleteUpload = (upload: any) => {
     Alert.alert('Delete Upload', `Remove "${upload.file_name}"?`, [
@@ -420,11 +428,11 @@ export default function ClassDetailScreen() {
 
             <TouchableOpacity
               accessibilityRole="button"
-              accessibilityLabel={isUploading ? 'Uploading slides' : 'Upload slides'}
-              accessibilityState={{ disabled: isUploading, busy: isUploading }}
+              accessibilityLabel={uploadBusy ? 'Uploading slides' : 'Upload slides'}
+              accessibilityState={{ disabled: uploadBusy, busy: uploadBusy }}
               style={[styles.quickAction, { backgroundColor: colors.card, ...SHADOWS.md }]}
               onPress={handleUploadSlides}
-              disabled={isUploading}
+              disabled={uploadBusy}
             >
               <View style={[styles.quickActionIcon, { backgroundColor: colors.accent }]}>
                 {isUploading ? (
@@ -639,11 +647,11 @@ export default function ClassDetailScreen() {
                           accessibilityRole="button"
                           accessibilityLabel={`Synthesize ${upload.file_name}`}
                           accessibilityState={{
-                            disabled: isSynthesizingThis,
+                            disabled: isSynthesizing,
                             busy: isSynthesizingThis,
                           }}
                           onPress={() => handleSynthesizeUpload(upload)}
-                          disabled={isSynthesizingThis}
+                          disabled={isSynthesizing}
                           style={styles.synthesizeUploadButton}
                         >
                           {isSynthesizingThis ? (

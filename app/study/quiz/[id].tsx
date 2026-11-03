@@ -4,10 +4,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { useTheme } from '../../../src/theme/ThemeContext';
+import { RESULT_SURFACES_LIGHT, TEXT_ON_SEMANTIC } from '../../../src/theme/colors';
 import { typography } from '../../../src/theme/typography';
 import { SPACING, LAYOUT, RADIUS, SHADOWS } from '../../../src/theme/spacing';
 import { Card, Button, Background } from '../../../src/components/ui';
 import { useStudyStore } from '../../../src/stores/studyStore';
+import { useAsyncAction } from '../../../src/hooks/useAsyncAction';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { QUIZ_PASS_THRESHOLD } from '../../../src/lib/constants';
 import { QuizQuestion } from '../../../src/types/database';
@@ -27,6 +29,11 @@ export default function QuizScreen() {
   const { profile } = useAuthStore();
   const pointsAwarded = useRef(false);
   const quizStarted = useRef(false);
+  // Cleared on every advance. `showResult` cannot do this job on its own:
+  // it is state, so two taps in one frame both pass the check and
+  // `answerQuestion` counts the question twice, skewing the stored score.
+  const answerSubmitted = useRef(false);
+  const isDark = colorScheme === 'dark';
 
   const content = synthesizedContent.find((c) => c.id === id);
   const questions = (content?.quiz_questions || []) as unknown as QuizQuestion[];
@@ -50,7 +57,8 @@ export default function QuizScreen() {
   };
 
   const handleSubmit = () => {
-    if (selectedAnswer === null) return;
+    if (selectedAnswer === null || answerSubmitted.current) return;
+    answerSubmitted.current = true;
 
     const isCorrect = selectedAnswer === questions[currentIndex].correct_index;
     if (isCorrect) {
@@ -60,11 +68,12 @@ export default function QuizScreen() {
     setShowResult(true);
   };
 
-  const handleNext = async () => {
+  const [handleNext, isAdvancing] = useAsyncAction(async () => {
     if (currentIndex < questions.length - 1) {
       setCurrentIndex(currentIndex + 1);
       setSelectedAnswer(null);
       setShowResult(false);
+      answerSubmitted.current = false;
     } else {
       const finalScore = score + (selectedAnswer === questions[currentIndex].correct_index ? 1 : 0);
       const pct = finalScore / questions.length;
@@ -82,7 +91,7 @@ export default function QuizScreen() {
       }
       setIsComplete(true);
     }
-  };
+  });
 
   if (!content || questions.length === 0) {
     return (
@@ -231,22 +240,37 @@ export default function QuizScreen() {
             {currentQuestion.options.map((option, index) => {
               const isSelected = selectedAnswer === index;
               const isCorrect = index === currentQuestion.correct_index;
+              const isRevealedCorrect = showResult && isCorrect;
+              const isWrongPick = showResult && isSelected && !isCorrect;
 
-              let backgroundColor = colors.card;
-              let borderColor = 'transparent';
+              // The row keeps a card surface in every state. Selecting used to
+              // swap the background for the page accent, which made the row
+              // melt into the page, and it filled the letter chip with
+              // `colors.text` — white — behind a white letter, so the chip went
+              // blank. State now rides on the ring, the chip and the icon.
+              let surface = colors.card;
+              let marker = 'transparent';
+              let letterColor = colors.cardText;
 
-              if (showResult) {
-                if (isCorrect) {
-                  backgroundColor = colors.success + '20';
-                  borderColor = colors.success;
-                } else if (isSelected && !isCorrect) {
-                  backgroundColor = colors.error + '20';
-                  borderColor = colors.error;
-                }
+              if (isRevealedCorrect) {
+                surface = isDark ? colors.success + '33' : RESULT_SURFACES_LIGHT.success;
+                marker = colors.success;
+                letterColor = TEXT_ON_SEMANTIC;
+              } else if (isWrongPick) {
+                surface = isDark ? colors.error + '33' : RESULT_SURFACES_LIGHT.error;
+                marker = colors.error;
+                letterColor = TEXT_ON_SEMANTIC;
               } else if (isSelected) {
-                backgroundColor = colors.background;
-                borderColor = colors.text;
+                // Selection is a ring plus a filled chip, inverted between the
+                // themes: white on the deep accent page, deep accent on the
+                // white card. Both directions are the one pairing the palette
+                // is already tested to keep readable — `accent` here is the
+                // deep shade, not the bright swatch, which white fails on.
+                marker = isDark ? colors.white : colors.accent;
+                letterColor = isDark ? colors.accent : colors.white;
               }
+
+              const isMarked = marker !== 'transparent';
 
               return (
                 <TouchableOpacity
@@ -262,9 +286,11 @@ export default function QuizScreen() {
                   style={[
                     styles.option,
                     {
-                      backgroundColor,
-                      borderColor,
-                      borderWidth: isSelected || (showResult && isCorrect) ? 2 : 0,
+                      backgroundColor: surface,
+                      // Always 2px, so selecting a row does not nudge its
+                      // contents. A transparent border still shows the row's
+                      // own background through it.
+                      borderColor: isMarked ? marker : 'transparent',
                       ...SHADOWS.sm,
                     },
                   ]}
@@ -272,49 +298,20 @@ export default function QuizScreen() {
                   <View
                     style={[
                       styles.optionLetter,
-                      {
-                        backgroundColor:
-                          isSelected && !showResult
-                            ? colors.text
-                            : showResult && isCorrect
-                              ? colors.success
-                              : showResult && isSelected && !isCorrect
-                                ? colors.error
-                                : colors.cardSecondary,
-                      },
+                      { backgroundColor: isMarked ? marker : colors.cardSecondary },
                     ]}
                   >
-                    <Text
-                      style={[
-                        typography.labelMedium,
-                        {
-                          color:
-                            isSelected || (showResult && (isCorrect || (isSelected && !isCorrect)))
-                              ? '#FFFFFF'
-                              : colors.cardText,
-                        },
-                      ]}
-                    >
+                    <Text style={[typography.labelMedium, { color: letterColor }]}>
                       {String.fromCharCode(65 + index)}
                     </Text>
                   </View>
-                  <Text
-                    style={[
-                      typography.bodyMedium,
-                      {
-                        color: isSelected && !showResult ? colors.text : colors.cardText,
-                        flex: 1,
-                      },
-                    ]}
-                  >
+                  <Text style={[typography.bodyMedium, { color: colors.cardText, flex: 1 }]}>
                     {option}
                   </Text>
-                  {showResult && isCorrect && (
+                  {isRevealedCorrect && (
                     <Ionicons name="checkmark-circle" size={24} color={colors.success} />
                   )}
-                  {showResult && isSelected && !isCorrect && (
-                    <Ionicons name="close-circle" size={24} color={colors.error} />
-                  )}
+                  {isWrongPick && <Ionicons name="close-circle" size={24} color={colors.error} />}
                 </TouchableOpacity>
               );
             })}
@@ -358,7 +355,13 @@ export default function QuizScreen() {
               Submit Answer
             </Button>
           ) : (
-            <Button variant="primary" size="lg" fullWidth onPress={handleNext}>
+            <Button
+              variant="primary"
+              size="lg"
+              fullWidth
+              loading={isAdvancing}
+              onPress={handleNext}
+            >
               {currentIndex < questions.length - 1 ? 'Next Question' : 'See Results'}
             </Button>
           )}
@@ -419,6 +422,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: SPACING.md,
     borderRadius: RADIUS.xl,
+    borderWidth: 2,
     gap: SPACING.md,
   },
   optionLetter: {

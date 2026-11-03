@@ -22,6 +22,7 @@ import { Card, Button } from '../../src/components/ui';
 import { useAuthStore } from '../../src/stores/authStore';
 import { useClassStore } from '../../src/stores/classStore';
 import { useNoteStore } from '../../src/stores/noteStore';
+import { useAsyncAction } from '../../src/hooks/useAsyncAction';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function NewNoteScreen() {
@@ -42,7 +43,7 @@ export default function NewNoteScreen() {
     }
   }, [classes.length, fetchClasses, profile?.id]);
 
-  const handlePickDocument = async () => {
+  const [handlePickDocument, isPicking] = useAsyncAction(async () => {
     try {
       const result = await DocumentPicker.getDocumentAsync({
         type: [
@@ -57,19 +58,23 @@ export default function NewNoteScreen() {
 
       if (!result.canceled && result.assets[0]) {
         const asset = result.assets[0];
-        setAttachments([...attachments, { name: asset.name, uri: asset.uri }]);
+        // Functional update: the handler's `attachments` closure is from the
+        // render that opened the picker, which may be several picks old.
+        setAttachments((prev) => [...prev, { name: asset.name, uri: asset.uri }]);
       }
     } catch (error) {
       console.error('Error picking document:', error);
       Alert.alert('Error', 'Failed to pick document');
     }
-  };
+  });
 
   const handleRemoveAttachment = (index: number) => {
-    setAttachments(attachments.filter((_, i) => i !== index));
+    setAttachments((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleSave = async () => {
+  // Guarded: `isSaving` only flips once `createNote` is already in flight, so
+  // two taps in one frame used to create two notes from one draft.
+  const [handleSave, isSavingNote] = useAsyncAction(async () => {
     if (!selectedClassId) {
       Alert.alert('Select Class', 'Please select a class for this note');
       return;
@@ -111,7 +116,7 @@ export default function NewNoteScreen() {
       console.error('Error saving note:', error);
       Alert.alert('Error', 'Failed to save note');
     }
-  };
+  });
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -131,7 +136,7 @@ export default function NewNoteScreen() {
             variant="primary"
             size="sm"
             onPress={handleSave}
-            loading={isSaving}
+            loading={isSaving || isSavingNote}
             disabled={!selectedClassId || (!content.trim() && attachments.length === 0)}
           >
             Save
@@ -260,7 +265,9 @@ export default function NewNoteScreen() {
               <TouchableOpacity
                 accessibilityRole="button"
                 accessibilityLabel="Add an attachment"
+                accessibilityState={{ disabled: isPicking }}
                 onPress={handlePickDocument}
+                disabled={isPicking}
                 style={[styles.addAttachment, { borderColor: colors.accent }]}
               >
                 <Ionicons name="add" size={20} color={colors.accent} />

@@ -19,6 +19,7 @@ import { Card, Background } from '../../../src/components/ui';
 import { useClassStore } from '../../../src/stores/classStore';
 import { useStudyStore } from '../../../src/stores/studyStore';
 import { useAuthStore } from '../../../src/stores/authStore';
+import { useAsyncAction } from '../../../src/hooks/useAsyncAction';
 import { supabase } from '../../../src/lib/supabase';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -66,7 +67,10 @@ export default function ClassStudyScreen() {
       { text: 'See Pro', onPress: () => router.push('/paywall') },
     ]);
 
-  const handleSendNow = async (contentId: string) => {
+  // Both of these send a real text and spend a weekly slot or Paly Points, so
+  // they are latched against the double tap that `disabled` alone cannot stop:
+  // the flag it reads only lands on the next render.
+  const [handleSendNow, isSending] = useAsyncAction(async (contentId: string) => {
     if (!profile?.id) return;
     setSendingId(contentId);
     try {
@@ -91,9 +95,9 @@ export default function ClassStudyScreen() {
     } finally {
       setSendingId(null);
     }
-  };
+  });
 
-  const handleRequestChunk = async (spendPoints = false) => {
+  const requestChunk = async (spendPoints = false) => {
     if (!profile?.id || !id) return;
     setRequestingChunk(true);
     try {
@@ -110,7 +114,7 @@ export default function ClassStudyScreen() {
           { text: 'Cancel', style: 'cancel' },
           {
             text: `Spend ${result.pointsCost} pts`,
-            onPress: () => handleRequestChunk(true),
+            onPress: () => requestChunk(true),
           },
         ]);
       } else if (result?.error === 'pro_required') {
@@ -129,6 +133,10 @@ export default function ClassStudyScreen() {
       setRequestingChunk(false);
     }
   };
+
+  // The retry inside the limit alert calls `requestChunk` directly: by then the
+  // first call has returned and released the latch.
+  const [handleRequestChunk] = useAsyncAction(requestChunk);
 
   const getQuizStatus = (content: any): 'overdue' | 'due_soon' | 'upcoming' | 'none' => {
     if (!content.next_class_date) return 'none';
@@ -477,11 +485,11 @@ export default function ClassStudyScreen() {
                       accessibilityRole="button"
                       accessibilityLabel={`Text me the ${content.session_date} study session`}
                       accessibilityState={{
-                        disabled: sendingId === content.id,
+                        disabled: isSending,
                         busy: sendingId === content.id,
                       }}
                       onPress={() => handleSendNow(content.id)}
-                      disabled={sendingId === content.id}
+                      disabled={isSending}
                       style={[styles.textMeButton, { backgroundColor: colors.accent }]}
                     >
                       {sendingId === content.id ? (

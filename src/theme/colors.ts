@@ -64,6 +64,24 @@ export const SEMANTIC_COLORS = {
   infoLight: '#60A5FA',
 } as const;
 
+/**
+ * Solid surfaces for the right/wrong answer rows in light mode, pre-composited
+ * over the white card. Those rows replace the card background rather than
+ * layering on top of it, so an alpha tint blends with the accent page behind
+ * instead — which is how dark card text ended up on a dark background.
+ */
+export const RESULT_SURFACES_LIGHT = {
+  success: '#E2F7F0',
+  error: '#FDE8E8',
+} as const;
+
+/**
+ * Glyphs on a solid success/error fill. The fill is the same saturated colour
+ * in both themes, so the glyph on it is fixed rather than theme-derived: white
+ * reaches only 2.6:1 on the green, which is below AA even for large text.
+ */
+export const TEXT_ON_SEMANTIC = '#1A1A1A';
+
 // Get a random theme color for new users
 export const getRandomThemeColor = () => {
   const randomIndex = Math.floor(Math.random() * THEME_COLORS.length);

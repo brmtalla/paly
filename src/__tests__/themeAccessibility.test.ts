@@ -1,4 +1,10 @@
-import { THEME_COLORS } from '../theme/colors';
+import {
+  RESULT_SURFACES_LIGHT,
+  SEMANTIC_COLORS,
+  TEXT_ON_CARD,
+  TEXT_ON_SEMANTIC,
+  THEME_COLORS,
+} from '../theme/colors';
 import { FONT_SIZES } from '../theme/typography';
 import { LAYOUT } from '../theme/spacing';
 
@@ -20,6 +26,23 @@ function contrastRatio(first: string, second: string) {
 describe('interface accessibility constants', () => {
   it.each(THEME_COLORS)('$name text-bearing accent has readable white contrast', (theme) => {
     expect(contrastRatio(theme.deepDark, '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+  });
+
+  // The quiz's selected answer chip is a solid fill with a letter inside it,
+  // inverted between the themes. Filling it with `text` (white) behind a white
+  // letter is how the chip went blank, so both directions are pinned here.
+  it.each(THEME_COLORS)('$name selected-answer chip reads in both themes', (theme) => {
+    expect(contrastRatio(theme.deepDark, '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(['success', 'error'] as const)('%s fill carries a readable letter', (tone) => {
+    expect(contrastRatio(SEMANTIC_COLORS[tone], TEXT_ON_SEMANTIC)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(['success', 'error'] as const)('%s answer row keeps its label legible', (tone) => {
+    expect(contrastRatio(RESULT_SURFACES_LIGHT[tone], TEXT_ON_CARD.primary)).toBeGreaterThanOrEqual(
+      4.5
+    );
   });
 
   it('keeps the smallest supported text at least 11 points', () => {
