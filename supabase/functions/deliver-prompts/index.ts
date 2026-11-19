@@ -17,6 +17,20 @@ const BATCH_SIZE = 200;
 /** Sends are IO-bound; this is what keeps a full batch well inside the cron interval. */
 const CONCURRENCY = 8;
 
+/**
+ * How far past its deadline a quiz stays enforceable, in days.
+ *
+ * Without a floor, every quiz ever scheduled stays eligible forever: the
+ * selection below is only bounded above, so content abandoned in April was
+ * still escalating and texting in November. Someone who drops a class should
+ * stop hearing about it, not be chased indefinitely — and for a product whose
+ * delivery channel is SMS, an indefinite nag is how a number gets reported.
+ *
+ * Four weeks covers a normal exam-period lapse while letting genuinely dead
+ * content fall out of scope on its own.
+ */
+const QUIZ_ENFORCEMENT_WINDOW_DAYS = 28;
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
@@ -207,12 +221,18 @@ async function enforceQuizDeadlines(todayDate: string, now: Date) {
   const blocked: any[] = [];
   const streaksBroken: any[] = [];
 
-  // Find synthesized content with quiz deadlines that have passed or are today
+  // Deadlines that have passed or land today, but only back to the enforcement
+  // window — see QUIZ_ENFORCEMENT_WINDOW_DAYS for why the floor has to exist.
+  const windowStart = new Date(now);
+  windowStart.setDate(windowStart.getDate() - QUIZ_ENFORCEMENT_WINDOW_DAYS);
+  const windowStartDate = windowStart.toISOString().split('T')[0];
+
   const { data: contentWithDeadlines } = await supabaseAdmin
     .from('synthesized_content')
     .select('id, class_id, user_id, next_class_date, quiz_deadline_notified')
     .not('next_class_date', 'is', null)
-    .lte('next_class_date', todayDate);
+    .lte('next_class_date', todayDate)
+    .gte('next_class_date', windowStartDate);
 
   if (!contentWithDeadlines || contentWithDeadlines.length === 0) {
     return { reminders, blocked, streaksBroken };
@@ -285,8 +305,13 @@ async function enforceQuizDeadlines(todayDate: string, now: Date) {
     let newLevel = level;
 
     if (todayDate <= dayBeforeClass.toISOString().split('T')[0] && level === 0) {
-      // Day before class, first reminder
-      message = `${assistantName} here! 📋 Your quiz for ${className} is ready. Pass it before tomorrow's class to keep your ${streak}-day streak alive!`;
+      // Day before class, first reminder. A streak of zero is not something to
+      // keep alive, so the nudge points at starting one instead.
+      const stakes =
+        streak > 0
+          ? `to keep your ${streak}-day streak alive!`
+          : 'to start a streak!';
+      message = `${assistantName} here! 📋 Your quiz for ${className} is ready. Pass it before tomorrow's class ${stakes}`;
       newLevel = 1;
     } else if (todayDate === sc.next_class_date && level <= 1) {
       // Morning of class day
@@ -294,7 +319,11 @@ async function enforceQuizDeadlines(todayDate: string, now: Date) {
       newLevel = 2;
     } else if (todayDate > sc.next_class_date && level <= 2) {
       // Class has passed, quiz still not passed — break streak
-      message = `${assistantName} here! 😔 You didn't pass your ${className} quiz in time. Your ${streak}-day streak has been broken. Pass it now to resume study delivery.`;
+      // Only mention the streak when there was one. "Your 0-day streak has
+      // been broken" is what this used to send, and it reads as a bug.
+      const lostStreak =
+        streak > 0 ? ` Your ${streak}-day streak has been broken.` : '';
+      message = `${assistantName} here! 😔 You didn't pass your ${className} quiz in time.${lostStreak} Pass it now to resume study delivery.`;
       newLevel = 3;
 
       // Break the streak
