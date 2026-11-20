@@ -101,16 +101,20 @@ drawn, not live, so edits mean re-rendering.
 
 - **Custom button:** "Visit website" → `https://www.paly.study`
 - Add the Discord as a featured link once the page is live: `https://discord.gg/fs3UzdvKta`
-- Once the App Store listing is public, put the App Store URL in the About text
-  as well — LinkedIn does not linkify it, but people copy it.
+- Put the App Store URL in the About text as well — LinkedIn does not linkify
+  it, but people copy it.
 
 ---
 
-## First post — use this one now
+## First post
 
-The app is not on the App Store yet, so nothing here claims it is. LinkedIn
-suppresses pages that have never posted, so this goes up as soon as the page
-exists rather than waiting for the launch.
+Paly 1.0 has been live on the App Store since **8 September 2026**, so the
+earlier "coming soon" framing is gone — it was written against a listing I
+had wrongly checked as missing. Link:
+
+```
+https://apps.apple.com/us/app/paly-study-without-cramming/id6800452893
+```
 
 ```
 Every student I know studies the same way I did: nothing for two weeks, then everything the night before.
@@ -121,9 +125,9 @@ That's the whole idea behind Paly. Upload your notes or your lecture slides, and
 
 With Paly Pro it arrives as texts, and you can text questions back.
 
-Building it solo. Coming to iPhone shortly.
+Building it solo. It's on the App Store now, free.
 
-paly.study
+https://apps.apple.com/us/app/paly-study-without-cramming/id6800452893
 ```
 
 The hook is written to survive LinkedIn's ~200-character truncation: the cut
@@ -133,11 +137,10 @@ press releases get scrolled.
 
 ---
 
-## Launch post — only once 1.0 is actually live
+## Launch post — alternative framing
 
-Swap the last two lines for the App Store link. Do not post this until the
-listing is public; the previous draft claimed availability while the app was
-still in review, which is the kind of thing people check.
+Use this instead of the one above if you would rather lead with the launch
+than with the problem. Same link either way.
 
 ```
 Paly is live on the App Store.
@@ -148,7 +151,7 @@ Paly turns the notes you already take into small daily pieces, spread across the
 
 If you're a student, I'd genuinely like to know whether it changes anything about how your week goes.
 
-<App Store link>
+https://apps.apple.com/us/app/paly-study-without-cramming/id6800452893
 ```
 
 ---
@@ -159,6 +162,7 @@ If you're a student, I'd genuinely like to know whether it changes anything abou
 2. Logo, then Tagline, then About, then Specialties.
 3. Set the custom button.
 4. Add the cover once it exists.
-5. Publish the first post — after App Review clears.
+5. Publish the first post. App Review cleared on 8 September; nothing is
+   blocking this.
 6. Invite connections. LinkedIn grants credits based on your own network, and
    the first ~50 followers are what make the page stop looking empty.
