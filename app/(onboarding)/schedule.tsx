@@ -111,9 +111,9 @@ export default function ScheduleScreen() {
         {/* Progress indicator */}
         <Animated.View entering={FadeInDown.delay(100).duration(400)} style={styles.progress}>
           <View style={[styles.progressBar, { backgroundColor: colors.backgroundTertiary }]}>
-            <View style={[styles.progressFill, { backgroundColor: colors.accent, width: '80%' }]} />
+            <View style={[styles.progressFill, { backgroundColor: colors.accent, width: '67%' }]} />
           </View>
-          <Text style={[typography.labelSmall, { color: colors.textMuted }]}>4 OF 5</Text>
+          <Text style={[typography.labelSmall, { color: colors.textMuted }]}>4 OF 6</Text>
         </Animated.View>
 
         <ScrollView

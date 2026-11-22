@@ -16,6 +16,7 @@ export default function OnboardingLayout() {
       <Stack.Screen name="theme" />
       <Stack.Screen name="schedule" />
       <Stack.Screen name="availability" />
+      <Stack.Screen name="material" />
       <Stack.Screen name="complete" />
       <Stack.Screen name="paywall" />
       <Stack.Screen name="activate-texts" />

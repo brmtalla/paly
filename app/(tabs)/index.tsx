@@ -19,9 +19,10 @@ import { ProfileAvatar } from '../../src/components/ProfileAvatar';
 export default function TodayScreen() {
   const { colors } = useTheme();
   const { profile } = useAuthStore();
-  const { fetchClasses, getTodaysClasses, getUpcomingClass } = useClassStore();
+  const { classes, fetchClasses, getTodaysClasses, getUpcomingClass } = useClassStore();
   const {
     todaysPrompts,
+    synthesizedContent,
     fetchTodaysPrompts,
     fetchSynthesizedContent,
     getAllOverdueQuizzes,
@@ -33,6 +34,17 @@ export default function TodayScreen() {
   const todaysClasses = getTodaysClasses();
   const upcomingClass = getUpcomingClass();
   const overdueQuizzes = getAllOverdueQuizzes();
+
+  /**
+   * Nothing can be generated until Paly holds some of the student's own
+   * material. Onboarding builds a schedule but never asks for a file, so a new
+   * account arrives here with classes and nothing else — and the old copy
+   * ("they'll appear after your classes") told them to wait for something that
+   * was never coming. Until the first synthesis exists, this card's job is to
+   * ask for material rather than to reassure.
+   */
+  const hasMaterial = synthesizedContent.length > 0;
+  const addMaterialHref = classes.length > 0 ? `/class/${classes[0].id}` : '/class/new';
 
   useEffect(() => {
     if (profile?.id) {
@@ -273,7 +285,11 @@ export default function TodayScreen() {
             ) : (
               <Card variant="default" padding="xl">
                 <View style={styles.emptyState}>
-                  <Ionicons name="sparkles-outline" size={40} color={colors.onCard} />
+                  <Ionicons
+                    name={hasMaterial ? 'sparkles-outline' : 'cloud-upload-outline'}
+                    size={40}
+                    color={colors.onCard}
+                  />
                   <Text
                     style={[
                       typography.bodyMedium,
@@ -284,8 +300,23 @@ export default function TodayScreen() {
                       },
                     ]}
                   >
-                    No study nuggets yet.{'\n'}They&apos;ll appear after your classes!
+                    {hasMaterial
+                      ? 'No study nuggets today. Your next one is already scheduled.'
+                      : 'Paly needs your material first. Add a lecture PDF or type a note, and your first study nuggets arrive shortly after.'}
                   </Text>
+                  {!hasMaterial && (
+                    <TouchableOpacity
+                      accessibilityRole="button"
+                      accessibilityLabel="Add slides or notes"
+                      onPress={() => router.push(addMaterialHref as never)}
+                      style={[styles.emptyStateCta, { backgroundColor: colors.accent }]}
+                    >
+                      <Ionicons name="add" size={18} color="#FFFFFF" />
+                      <Text style={[typography.labelMedium, { color: '#FFFFFF' }]}>
+                        Add slides or notes
+                      </Text>
+                    </TouchableOpacity>
+                  )}
                 </View>
               </Card>
             )}
@@ -476,6 +507,16 @@ const styles = StyleSheet.create({
     width: 4,
     height: 36,
     borderRadius: 2,
+  },
+  emptyStateCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: SPACING.sm,
+    marginTop: SPACING.lg,
+    paddingHorizontal: SPACING.lg,
+    minHeight: LAYOUT.minTouchTarget,
+    borderRadius: RADIUS.lg,
   },
   emptyState: {
     alignItems: 'center',

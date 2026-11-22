@@ -53,7 +53,7 @@ export default function AvailabilityScreen() {
         });
       }
 
-      router.push('/(onboarding)/complete');
+      router.push('/(onboarding)/material');
     } catch (error) {
       console.error('Error saving availability:', error);
     } finally {
@@ -69,9 +69,9 @@ export default function AvailabilityScreen() {
         {/* Progress indicator */}
         <Animated.View entering={FadeInDown.delay(100).duration(400)} style={styles.progress}>
           <View style={[styles.progressBar, { backgroundColor: colors.glassBackground }]}>
-            <View style={[styles.progressFill, { backgroundColor: colors.card, width: '100%' }]} />
+            <View style={[styles.progressFill, { backgroundColor: colors.card, width: '83%' }]} />
           </View>
-          <Text style={[typography.labelSmall, { color: colors.textSecondary }]}>5 OF 5</Text>
+          <Text style={[typography.labelSmall, { color: colors.textSecondary }]}>5 OF 6</Text>
         </Animated.View>
 
         <ScrollView
