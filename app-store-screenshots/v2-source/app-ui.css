@@ -1,0 +1,530 @@
+/* ------------------------------------------------------------------
+   Paly app UI, rebuilt at iPhone point scale (430 x 932 pt).
+
+   Every colour here comes from src/theme/colors.ts with the Indigo
+   accent in LIGHT mode, which is how the real app renders:
+
+     background  accentDeepDark  #3730A3   (page)
+     card        #FFFFFF                   (surfaces)
+     cardText    #1A1A1A                   (text on surfaces)
+     onCard      derived.accent  #6366F1   (icons/accents on surfaces)
+     text        #FFFFFF                   (text on the accent page)
+
+   Light mode is deliberate: white cards on the deep accent read far
+   better at App Store thumbnail size than dark mode's translucent
+   rgba(255,255,255,0.12) cards, which go green-on-green to mush.
+   ------------------------------------------------------------------ */
+
+.phone {
+  position: relative;
+  width: 430px;
+  height: 932px;
+  background: #3730a3;
+  color: #fff;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.01em;
+  overflow: hidden;
+}
+
+/* ---------- status bar ---------- */
+
+.sb {
+  position: relative;
+  height: 54px;
+  flex: none;
+}
+.sb-time {
+  position: absolute;
+  left: 36px;
+  top: 16px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.sb-island {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 37px;
+  border-radius: 19px;
+  background: #000;
+}
+.sb-right {
+  position: absolute;
+  right: 34px;
+  top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sb-batt {
+  width: 25px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1.4px solid currentColor;
+  opacity: 0.92;
+  padding: 2px;
+}
+.sb-batt i {
+  display: block;
+  width: 70%;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* ---------- layout ---------- */
+
+.body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54px;
+  bottom: 0;
+  padding: 0 20px;
+}
+.row {
+  display: flex;
+  align-items: center;
+}
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- type ---------- */
+
+.h-screen {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.h-sec {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+.muted {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* ---------- cards ---------- */
+
+.card {
+  background: #fff;
+  color: #1a1a1a;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(10, 8, 40, 0.14);
+}
+.card .t1 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.card .t2 {
+  font-size: 13px;
+  font-weight: 500;
+  color: #4a4a4a;
+  line-height: 1.38;
+}
+.card .t3 {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7a7a7a;
+}
+
+/* a square accent glyph tile, as used across the real app */
+.glyph {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #6366f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.glyph.solid {
+  background: #6366f1;
+  color: #fff;
+}
+.glyph.lg {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 11px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #6366f1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pill.amber {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+.pill.green {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+/* buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border-radius: 15px;
+  background: #fff;
+  color: #3730a3;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 16px rgba(10, 8, 40, 0.18);
+}
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: none;
+}
+.btn.sm {
+  height: 34px;
+  border-radius: 11px;
+  font-size: 13px;
+  padding: 0 14px;
+}
+
+/* translucent surface on the accent page (used for section banners) */
+.sheet {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+/* ---------- tab bar ---------- */
+
+.tabs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 83px;
+  padding: 10px 14px 0;
+  display: flex;
+  background: rgba(27, 22, 90, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  font-weight: 600;
+}
+.tab.on {
+  color: #fff;
+}
+.home-ind {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transform: translateX(-50%);
+  width: 139px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- screen headers ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+}
+.nav .back {
+  width: 34px;
+  height: 34px;
+  margin-left: -6px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+}
+.nav .title {
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- segmented control ---------- */
+
+.seg {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.seg > div {
+  flex: 1;
+  height: 38px;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+}
+.seg > div b {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.seg > div.on {
+  background: #fff;
+  color: #6366f1;
+}
+
+/* ---------- progress ---------- */
+
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #fbc54f;
+}
+
+/* ---------- quiz ---------- */
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 2px solid transparent;
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.3;
+  box-shadow: 0 3px 12px rgba(10, 8, 40, 0.12);
+}
+.opt .mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(26, 26, 26, 0.07);
+  color: #4a4a4a;
+}
+/* selected: a ring plus a filled chip — the state fixed in 9418787 */
+.opt.sel {
+  border-color: #3730a3;
+}
+.opt.sel .mark {
+  background: #3730a3;
+  color: #fff;
+}
+.opt.ok {
+  background: #e2f7f0;
+  border-color: #10b981;
+}
+.opt.ok .mark {
+  background: #10b981;
+  color: #1a1a1a;
+}
+
+/* ------------------------------------------------------------------
+   Messages.app, for the thread shot.
+
+   Paly sends through SendBlue, which delivers iMessage with an SMS
+   fallback — so on an iPhone, Paly's messages are *received* bubbles:
+   grey, left-aligned. Only the student's own replies are blue. Bubble
+   colours match landing/src/components/PhoneMockup.tsx so the store
+   listing and the website show the same thread.
+   ------------------------------------------------------------------ */
+
+.phone.light {
+  background: #fff;
+  color: #0b0b12;
+}
+
+.imsg-nav {
+  position: relative;
+  height: 94px;
+  background: rgba(249, 249, 249, 0.94);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.13);
+  text-align: center;
+}
+.imsg-nav .chev {
+  position: absolute;
+  left: 14px;
+  top: 30px;
+  color: #248bf5;
+}
+.imsg-nav img {
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  margin-top: 6px;
+  background: #fff;
+}
+.imsg-nav .who {
+  font-size: 11px;
+  font-weight: 500;
+  color: #0b0b12;
+  margin-top: 2px;
+}
+
+.thread {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 148px;
+  bottom: 169px;
+  padding: 12px 14px 0;
+  overflow: hidden;
+}
+.stamp {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(11, 11, 18, 0.42);
+  margin-bottom: 14px;
+}
+.stamp b {
+  color: rgba(11, 11, 18, 0.62);
+  font-weight: 650;
+}
+
+.msg {
+  display: flex;
+  margin-bottom: 5px;
+}
+.msg.me {
+  justify-content: flex-end;
+}
+.bub {
+  max-width: 79%;
+  padding: 9px 14px;
+  border-radius: 19px;
+  font-size: 14.5px;
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+}
+.msg.them .bub {
+  background: #e9e9eb;
+  color: #0b0b12;
+  border-bottom-left-radius: 6px;
+}
+.msg.me .bub {
+  background: #248bf5;
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+.bub .hdr {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+.bub ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.bub li {
+  margin-top: 4px;
+}
+
+/* The frame cuts the phone at 849pt, so the composer is pinned to that
+   line rather than to the bottom of the 932pt screen — otherwise the
+   thread would appear with no way to reply, which is the whole point. */
+.imsg-input {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 763px;
+  height: 86px;
+  padding: 11px 14px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(249, 249, 249, 0.94);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.imsg-input .plus {
+  flex: none;
+  width: 33px;
+  height: 33px;
+  border-radius: 17px;
+  background: #e4e4e8;
+  color: #5b5b64;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.imsg-input .field {
+  flex: 1;
+  height: 33px;
+  border-radius: 17px;
+  border: 1px solid #d3d3d9;
+  display: flex;
+  align-items: center;
+  padding: 0 13px;
+  font-size: 14px;
+  color: #9a9aa2;
+}

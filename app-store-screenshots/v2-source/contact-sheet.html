@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #14161c;
+        font-family: "Segoe UI", sans-serif;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        padding: 18px;
+        width: 1500px;
+      }
+      figure {
+        margin: 0;
+      }
+      img {
+        width: 100%;
+        display: block;
+        border-radius: 6px;
+      }
+      figcaption {
+        color: #aeb6c4;
+        font-size: 15px;
+        padding: 8px 2px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid" id="g"></div>
+    <script>
+      const names = [
+        "01-texted-back-to-you",
+        "02-answers-from-your-slides",
+        "03-drop-in-a-deck",
+        "04-in-daily-pieces",
+        "05-before-the-exam-does",
+        "06-know-what-to-study-today",
+        "07-every-class-in-one-place",
+      ];
+      document.getElementById("g").innerHTML = names
+        .map(
+          (n) =>
+            `<figure><img src="../v2/${n}.png"><figcaption>${n}</figcaption></figure>`
+        )
+        .join("");
+    </script>
+  </body>
+</html>

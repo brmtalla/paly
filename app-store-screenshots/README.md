@@ -1,12 +1,72 @@
 # Paly App Store Screenshots
 
-Use the screenshots in `final-framed/` for App Store Connect.
+Upload the set in `v2/` to App Store Connect.
 
-- Size: 1284 x 2778 px portrait
-- Sanitized app captures: `actual-edited/`
-- Framed App Store export script: `final-source/export.ps1`
-- Export command: `powershell -ExecutionPolicy Bypass -File app-store-screenshots/final-source/export.ps1`
+- **Size:** 1290 x 2796 px portrait — "iPhone with Dynamic Island (large
+  display)". That is the highest required iPhone resolution, and App Store
+  Connect scales it down for every smaller device size, so this is the only
+  set you need to upload.
+- **Format:** PNG, 8-bit RGB, no alpha channel (Apple rejects transparency).
 
-The final framed screenshots use the real edited app captures inside iPhone frames, with backdrop copy added around them. The visible personal/course data is replaced with fictional names.
+## Rebuilding
 
-Original captures, editing crops, and contact sheets intentionally stay local and are ignored by Git.
+```
+powershell -ExecutionPolicy Bypass -File app-store-screenshots/v2-source/export.ps1
+```
+
+Headless Edge renders `v2-source/index.html` once per shot (`?shot=1..6`) and
+asserts the output dimensions. Copy, ordering and screen content all live in
+`v2-source/index.html` (`SHOTS`) and `v2-source/screens.js` (`SCREENS`).
+
+## How `v2/` is built
+
+The phone screens are rebuilt in HTML at iPhone point scale rather than
+captured from a device. That was a deliberate swap from the earlier set:
+
+- The real captures carried a screen-recording dot in the status bar, a
+  stitching seam where two scroll positions were joined, and blur smudges
+  from anonymising course data.
+- They were shot in **dark** mode, where `colors.card` is
+  `rgba(255,255,255,0.12)` — translucent cards on the deep accent page, which
+  collapse into mush at App Store thumbnail size.
+
+`v2/` renders **light** mode instead, where `colors.card` is `#FFFFFF`: solid
+white cards on the deep accent, legible when the store shrinks a screenshot to
+a couple of hundred pixels wide. Every colour comes from `src/theme/colors.ts`
+with the Indigo accent, which is the closest theme colour to the royal blue in
+`assets/icon.png`. The backdrop gradient is built from colours sampled out of
+the icon itself, so the listing and the icon read as one brand.
+
+Sample data (classes, instructor, uploads) is fictional. No student's course,
+name or phone number appears on the listing.
+
+Shot 2 is the Messages thread. Paly delivers through SendBlue
+(`supabase/functions/_shared/sms.ts`), which sends iMessage with an SMS
+fallback, so Paly's messages are *received* bubbles — grey, left-aligned —
+and only the student's own replies are blue. Bubble colours match
+`landing/src/components/PhoneMockup.tsx`. The message text uses the real
+templates in `supabase/functions/_shared/promptMessage.ts` and
+`deliver-prompts`; the two-way Q&A is the shipped inbound feature in
+`sendblue-inbound` (`handleQuestion`), which is Pro-gated.
+
+One review note: App Review guideline 2.3.3 asks that screenshots show the
+app in use. Shot 2 shows Messages rather than Paly's own interface. It sits
+at position 2 of 7, behind a real app screen, so a reviewer sees plenty of
+Paly UI first. If it ever draws a 2.3.3 rejection, screenshots can be swapped
+in App Store Connect without a new build.
+
+`v2-source/index.html` can also float a received-message bubble over the
+phone on shot 1 (`overlay: true`). It is off by default: as a grey bubble it
+sat on the white cards with too little separation, and shot 2 tells the same
+story better.
+
+Inter is vendored in `v2-source/fonts/` (SIL Open Font License) so the export
+does not depend on the network or on whatever UI font the machine happens to
+have.
+
+## Earlier sets
+
+`final-framed/` is the previous set at 1284 x 2778 (the older 6.5" slot),
+built from real device captures in `actual-edited/`. Kept for comparison.
+Original captures, editing crops and contact sheets stay local and are ignored
+by Git.

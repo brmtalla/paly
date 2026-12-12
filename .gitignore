@@ -45,6 +45,7 @@ app-store-screenshots/0*.png
 app-store-screenshots/contact-sheet.png
 app-store-screenshots/actual-edited/contact-sheet.png
 app-store-screenshots/final-framed/contact-sheet.png
+app-store-screenshots/v2/contact-sheet.png
 
 # typescript
 *.tsbuildinfo
