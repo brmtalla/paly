@@ -171,38 +171,52 @@ Still open:
 - **Instagram display name.** Instagram no longer exposes Name on the web
   Edit profile screen — it and the bio links are mobile-app only. Set it to
   `Paly · study by text` in the app.
-- ~~Professional / Business account.~~ **Done on Instagram — as Creator,
-  not Business.** See the music rule below. TikTok stays personal for now;
-  its analytics are reachable anyway through Business Suite on the web.
+- ~~Professional account.~~ **Instagram is a Business profile.** Category
+  Education, label hidden, so the profile keeps the student-made register
+  rather than reading as a company. No contact email, phone or address is
+  published, and it is not connected to a Facebook Page.
+- **TikTok stays a personal account** — deliberately, see below. Its
+  analytics are reachable anyway through Business Suite on the web.
 
-### The music rule — do not switch either account to Business
+### The music tradeoff
 
-Both platforms restrict the sound library for Business accounts, because
-the mainstream catalogue is licensed for personal, non-commercial use:
+Both platforms cut the sound library for Business accounts, because the
+mainstream catalogue is licensed for personal, non-commercial use:
 
-- **TikTok Business accounts** are limited to the Commercial Music Library.
-  No trending sounds. On a TikTok-first plan where trending audio is a
-  large part of how a clip gets distributed, that is a severe cost — far
+- **TikTok Business accounts** are limited to the Commercial Music
+  Library — no trending sounds. On a TikTok-first plan where trending
+  audio is a large part of how a clip travels, that is a severe cost, and
   larger than the bio link a Business account unlocks. The link arrives
-  free at 1,000 followers; a trending sound cannot be bought back.
+  free at 1,000 followers; a trending sound cannot be bought back. **So
+  TikTok is not to be switched to Business.**
 - **Instagram Business accounts** are capped the same way, to a commercial
-  catalogue plus Meta's royalty-free Sound Collection. **Creator** accounts
-  keep the full library *and* the same Insights, which is why `@palystudy`
-  is a Creator profile.
-
-Category is set to Education with the label hidden, so the profile keeps
-the student-made register rather than reading as a company. No contact
-email, phone or address is published.
+  catalogue plus Meta's royalty-free Sound Collection. Creator accounts
+  keep the full library and the same Insights. Instagram is on **Business
+  anyway**, as a deliberate choice — so expect the Reels sound picker to
+  be thinner than TikTok's, and plan audio on TikTok first.
 - **The TikTok account is recycled.** It carries 8 videos and 26 followers
   from whatever it was before, and they are unrelated to Paly. The followers
   are a free head start; the videos are the first thing a visitor sees.
   Decide whether to delete them before posting.
-- **Facebook Page is not created.** Chrome browses Facebook as the
-  *Equippd* Page, and a Page cannot be created from inside another Page.
-  Reaching the personal profile goes through "Switch account", which logs
-  the session out and needs the password. So this one has to be done by
-  hand, from the personal profile, at facebook.com/pages/create. Low
-  priority — see the Facebook note in `content-calendar.md` for why.
+- **Facebook Page is not created yet.** facebook.com browses as the
+  *Equippd* Page, and a Page cannot be created from inside another Page;
+  reaching the personal profile goes through "Switch account", which logs
+  the session out. The way through is **Meta Business Suite**, which does
+  offer Create a new Facebook Page — but it attaches the Page to whichever
+  business portfolio is selected, and the only existing ones are
+  *art4tomorrow* and *binblastservices*. Anyone with full control of that
+  portfolio would then be able to manage Paly's Page.
+
+  So a **Paly portfolio** comes first. That form needs a legal first and
+  last name, a business email, and agreement to Meta's Commercial Terms on
+  behalf of the business — all of which are the owner's to give. Once the
+  portfolio exists, the Page itself is: name `Paly`, category `Education`,
+  bio `your lectures, texted back to you - free on iPhone`.
+
+  Consider naming the portfolio after the legal entity (Logical
+  Enterprises, LLC — the App Store entity) rather than the product, if it
+  may ever hold more than one app. Low priority either way; see the
+  Facebook note in `content-calendar.md` for why a Page earns little.
 
 ## Before any of this goes live
 
