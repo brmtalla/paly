@@ -7,19 +7,38 @@ posting).
 
 ## On posting daily
 
-Daily is fine on TikTok, where the account is the unit and the algorithm
-rewards volume. It is **not** fine on Instagram feed — a carousel a day
-burns material faster than you can make it and trains the audience to
-scroll past. The split below posts daily *somewhere* without needing a new
-idea every morning:
+At zero followers, sort every surface by who it reaches. This decides the
+whole schedule and it is easy to get wrong:
 
-| Surface          | Cadence      |
-| ---------------- | ------------ |
-| TikTok           | daily        |
-| Reels            | daily (same clip, watermark stripped) |
-| Instagram feed   | 2–3 a week   |
-| Instagram Story  | daily, low effort, unpolished on purpose |
-| Facebook Page    | mirror the feed posts, no extra work |
+**Algorithm-distributed — works with no audience.** TikTok FYP, Instagram
+Reels, YouTube Shorts. These serve strangers. They are the only posting
+that does anything right now.
+
+**Borrowed-audience — works with no audience.** Reddit comments, course
+group chats, replies under big study accounts, a conversation with a TA.
+Someone else's audience, reached one at a time.
+
+**Follower-gated — reaches nobody until followers exist.** Instagram
+Stories, Facebook Page posts, X, LinkedIn. Stories are shown to the people
+already following you, so at zero followers they go to zero people.
+Organic Facebook Page reach is close to zero even *with* followers.
+
+So the schedule is daily on the first two and almost nothing on the third:
+
+| Surface          | Cadence now                                   |
+| ---------------- | --------------------------------------------- |
+| TikTok           | daily                                         |
+| Reels            | daily (same clip, exported from the original) |
+| Instagram feed   | 2–3 a week                                    |
+| Borrowed audience| 20–30 min daily — comments, Reddit, group chats |
+| Instagram Story  | **not yet.** Set up Highlights once, then leave it until a few hundred followers |
+| Facebook Page    | mirror the feed automatically; expect nothing  |
+
+Stories become worth doing later — they are a retention surface, not a
+discovery one. The one thing to do now is three or four **Highlights**
+(What is Paly · How it works · Pricing · Setup), which sit on the profile
+for anyone who arrives from a Reel. That's a one-off afternoon, not a
+daily task.
 
 The thing that kills solo accounts is not low frequency, it's a gap. Four a
 week forever beats daily for nine days and then nothing.
@@ -50,15 +69,15 @@ trimming.
 
 ## The repeatable week
 
-| Day | TikTok / Reels | Instagram feed | Story |
-| --- | -------------- | -------------- | ----- |
-| Mon | Reel 1 — the thread arriving | Carousel B (insight) | poll: "when do you actually review?" |
-| Tue | Reel 2 — upload to texts in 15s | — | repost Monday's carousel, slide 1 |
-| Wed | Reel 3 — talking head, the deadline argument | Quote card | behind the scenes, building |
-| Thu | Reel 4 — texting a question back | Carousel C (habits) | question box: "what class are you behind in?" |
-| Fri | Reel 5 — the Messages list scroll | — | repost a comment you got |
-| Sat | Repost best performer of the week | — | one real study text you received |
-| Sun | Reel 6 — week in review | Carousel A (transformation) | the weekly receipt screenshot |
+| Day | TikTok / Reels | Instagram feed | Borrowed audience, 20–30 min |
+| --- | -------------- | -------------- | ---------------------------- |
+| Mon | Reel 1 — the thread arriving | Carousel B (insight) | r/GetStudying — answer three questions, no link |
+| Tue | Reel 2 — upload to texts in 15s | — | Reply under five big study-account posts |
+| Wed | Reel 3 — talking head, the deadline argument | Quote card | r/college or r/premed — same rules |
+| Thu | Reel 4 — texting a question back | Carousel C (habits) | One course group chat; one TA email |
+| Fri | Reel 5 — the Messages list scroll | — | Reply to every comment you got this week |
+| Sat | Repost best performer of the week | — | r/studytips |
+| Sun | Reel 6 — week in review | Carousel A (transformation) | Plan next week's three clips |
 
 Rotate the carousels; they do not need to be new every week. A post that
 worked gets reposted in six weeks to an audience that mostly didn't see it.
@@ -147,9 +166,12 @@ file rather than downloading from TikTok — the watermark throttles reach.
 Feed carousels 2–3 a week. First slide has to work as a thumbnail with no
 context.
 
-**Facebook.** A Page mirroring Instagram costs nothing (Meta cross-posts
-natively). Don't expect students there — it's for parents, and parents of
-students are a real audience for a study app nobody should ignore.
+**Facebook.** Link the Page to Instagram so Meta cross-posts natively, then
+ignore it. Organic Page reach is in the low single-digit percentages even
+with an established following, so this is a placeholder that costs one
+afternoon and should not appear on any schedule. Parents of students are a
+genuine audience for this product, but reaching them on Facebook means
+paying, which is for later.
 
 **Reddit.** Covered in `growth-ideas.md`. Quote cards and thread screenshots
 work there as images, but only inside a comment that was useful first.
