@@ -64,7 +64,7 @@ export default function Hero() {
         <div className="text-center lg:text-left">
           <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-paly-100 backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-            Now in early access
+            Free on the App Store
           </div>
 
           <h1 className="animate-fade-in-up stagger-1 mt-7 font-display text-[2.75rem] font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">

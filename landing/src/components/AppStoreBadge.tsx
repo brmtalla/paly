@@ -8,9 +8,11 @@ import { APP_STORE_URL } from '../config';
  * space of at least 10% of the badge height on every side. Hence a plain <img>
  * of the supplied SVG at a fixed height rather than an inlined, restyled copy.
  *
- * Before the app is live there is nothing to link to, so the badge renders
- * dimmed and unclickable with a note instead. Setting VITE_APP_STORE_URL turns
- * it into a real link with no code change.
+ * With no URL to link to the badge renders dimmed and unclickable with a note
+ * instead. That fallback is still here for the Play Store, which has no build
+ * yet; the App Store URL now has a real default in config.ts, because leaving
+ * it to an env var is what made this page advertise an app that had already
+ * shipped.
  */
 interface Props {
   /** Dark backgrounds get the note in light text. */
