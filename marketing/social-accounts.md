@@ -161,15 +161,38 @@ Rules that keep the account alive:
 
 ---
 
+## Status, 13 December 2026
+
+**`@palystudy` was free on both** TikTok and Instagram and is claimed on
+each. Avatar and bio are set on both; verified live.
+
+Still open:
+
+- **Instagram display name.** Instagram no longer exposes Name on the web
+  Edit profile screen — it and the bio links are mobile-app only. Set it to
+  `Paly · study by text` in the app.
+- **Professional / Business account.** Neither is switched over yet. Without
+  it there are no analytics, so posting is unmeasurable. On TikTok a
+  Business account also unlocks the bio link immediately, rather than at
+  1,000 followers as the TikTok table above assumes.
+- **The TikTok account is recycled.** It carries 8 videos and 26 followers
+  from whatever it was before, and they are unrelated to Paly. The followers
+  are a free head start; the videos are the first thing a visitor sees.
+  Decide whether to delete them before posting.
+- **Facebook Page is not created.** Chrome browses Facebook as the
+  *Equippd* Page, and a Page cannot be created from inside another Page.
+  Reaching the personal profile goes through "Switch account", which logs
+  the session out and needs the password. So this one has to be done by
+  hand, from the personal profile, at facebook.com/pages/create. Low
+  priority — see the Facebook note in `content-calendar.md` for why.
+
 ## Before any of this goes live
 
-Both of these cost more reach than any posting schedule can make back:
-
-1. **`paly.study` says "Coming to the App Store."** `VITE_APP_STORE_URL` is
-   unset in the Vercel production environment, so `landing/src/config.ts`
-   falls back to `''` and the download button never renders. Every visitor
-   the social accounts send is told the app does not exist yet.
+1. ~~`paly.study` says "Coming to the App Store."~~ **Fixed in `8bac797`**
+   and deployed — `APP_STORE_URL` now defaults to the real listing in
+   `landing/src/config.ts` rather than to an unset env var.
 
 2. **The onboarding fix in `83626e8` is committed but not shipped.** Of 12
    users, 9 created a class and 2 ever uploaded material. Until 1.1 is out,
-   new installs hit the same dead end.
+   new installs hit the same dead end. This is the one that still costs more
+   reach than any posting schedule can make back.
