@@ -198,25 +198,35 @@ mainstream catalogue is licensed for personal, non-commercial use:
   from whatever it was before, and they are unrelated to Paly. The followers
   are a free head start; the videos are the first thing a visitor sees.
   Decide whether to delete them before posting.
-- **Facebook Page is not created yet.** facebook.com browses as the
-  *Equippd* Page, and a Page cannot be created from inside another Page;
-  reaching the personal profile goes through "Switch account", which logs
-  the session out. The way through is **Meta Business Suite**, which does
-  offer Create a new Facebook Page — but it attaches the Page to whichever
-  business portfolio is selected, and the only existing ones are
-  *art4tomorrow* and *binblastservices*. Anyone with full control of that
-  portfolio would then be able to manage Paly's Page.
+- **Facebook Page: created.**
+  <https://www.facebook.com/profile.php?id=61597316620023> — name `Paly`,
+  category Education, avatar, cover (`social/x-header.png`), bio *your
+  lectures, texted back to you - free on iPhone*, website `paly.study`.
+  No address, phone or email: it is an app, not a storefront. Meta's
+  marketing emails about the Page are switched off; Page notifications
+  are on.
 
-  So a **Paly portfolio** comes first. That form needs a legal first and
-  last name, a business email, and agreement to Meta's Commercial Terms on
-  behalf of the business — all of which are the owner's to give. Once the
-  portfolio exists, the Page itself is: name `Paly`, category `Education`,
-  bio `your lectures, texted back to you - free on iPhone`.
+  **No username yet.** Facebook does not offer one on a brand-new Page,
+  so the URL is still `profile.php?id=…`. Claim `palystudy` from the
+  Page's About panel once it has some activity, to match the other two.
 
-  Consider naming the portfolio after the legal entity (Logical
-  Enterprises, LLC — the App Store entity) rather than the product, if it
-  may ever hold more than one app. Low priority either way; see the
-  Facebook note in `content-calendar.md` for why a Page earns little.
+  Getting there took three tries, worth recording. facebook.com browses
+  as whichever Page or profile is selected, and a Page cannot create a
+  Page — as *Equippd* the creation form just returned "This content isn't
+  available right now". Meta Business Suite does offer Create a new
+  Facebook Page, but only inside a business portfolio, and the only ones
+  that existed belonged to unrelated businesses whose full-control
+  members would then have been able to manage Paly's Page. Creating a
+  portfolio of Paly's own needs a legal name, a business email, and
+  agreement to Meta's Commercial Terms on behalf of the business. What
+  actually worked was switching the Facebook session to a profile that
+  can create Pages, after which `facebook.com/pages/create` loaded the
+  plain form with no portfolio and no business-level terms attached.
+
+  **Not linked to Instagram.** Linking the two lets Meta cross-post
+  natively, which is the only thing that makes the Page worth anything —
+  see the Facebook note in `content-calendar.md` for why organic Page
+  reach earns close to nothing on its own.
 
 ## Before any of this goes live
 
