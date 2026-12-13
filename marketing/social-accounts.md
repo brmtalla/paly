@@ -171,10 +171,28 @@ Still open:
 - **Instagram display name.** Instagram no longer exposes Name on the web
   Edit profile screen — it and the bio links are mobile-app only. Set it to
   `Paly · study by text` in the app.
-- **Professional / Business account.** Neither is switched over yet. Without
-  it there are no analytics, so posting is unmeasurable. On TikTok a
-  Business account also unlocks the bio link immediately, rather than at
-  1,000 followers as the TikTok table above assumes.
+- ~~Professional / Business account.~~ **Done on Instagram — as Creator,
+  not Business.** See the music rule below. TikTok stays personal for now;
+  its analytics are reachable anyway through Business Suite on the web.
+
+### The music rule — do not switch either account to Business
+
+Both platforms restrict the sound library for Business accounts, because
+the mainstream catalogue is licensed for personal, non-commercial use:
+
+- **TikTok Business accounts** are limited to the Commercial Music Library.
+  No trending sounds. On a TikTok-first plan where trending audio is a
+  large part of how a clip gets distributed, that is a severe cost — far
+  larger than the bio link a Business account unlocks. The link arrives
+  free at 1,000 followers; a trending sound cannot be bought back.
+- **Instagram Business accounts** are capped the same way, to a commercial
+  catalogue plus Meta's royalty-free Sound Collection. **Creator** accounts
+  keep the full library *and* the same Insights, which is why `@palystudy`
+  is a Creator profile.
+
+Category is set to Education with the label hidden, so the profile keeps
+the student-made register rather than reading as a company. No contact
+email, phone or address is published.
 - **The TikTok account is recycled.** It carries 8 videos and 26 followers
   from whatever it was before, and they are unrelated to Paly. The followers
   are a free head start; the videos are the first thing a visitor sees.
