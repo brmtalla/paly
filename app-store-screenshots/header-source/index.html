@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!--
+  App Store product page header — 3840 x 1646 (21:9), PNG, no alpha.
+  Spec: developer.apple.com/help/app-store-connect/reference/app-information/
+        creative-assets-specifications/
+
+  Apple splits this canvas into two zones, and the split drives the whole
+  layout:
+
+    Art safe area      1646 x 661 at (1097, 493) — centred. The only region
+                       guaranteed visible on every device and orientation.
+                       Icon, wordmark and the one line of copy live here and
+                       nothing else does.
+
+    Auxiliary art area the rest of the 3840 width. Atmosphere only: the
+                       gradient wash and the drifting message bubbles. All of
+                       it is expendable, because narrow devices crop it away.
+
+  Append ?guides to the URL to draw the safe-area boundary for checking.
+  Colours are sampled from assets/icon.png, same as the screenshot set.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../v2-source/fonts/inter.css" />
+    <style>
+      :root {
+        --blue: #2550af;
+        --blue-lt: #529aee;
+        --teal: #31b3b2;
+        --amber: #fbc54f;
+        --bubble: #e9e9eb;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 3840px;
+        height: 1646px;
+        overflow: hidden;
+        background: #0e1a4e;
+      }
+
+      .canvas {
+        position: relative;
+        width: 3840px;
+        height: 1646px;
+        overflow: hidden;
+        font-family: Inter, -apple-system, system-ui, sans-serif;
+        /* Opaque base: the exported PNG must carry no alpha channel. */
+        background:
+          radial-gradient(1500px 1200px at 14% 18%, rgba(82, 154, 238, 0.4), transparent 60%),
+          radial-gradient(1400px 1150px at 88% 76%, rgba(49, 179, 178, 0.22), transparent 62%),
+          radial-gradient(1100px 900px at 50% 46%, rgba(82, 154, 238, 0.16), transparent 66%),
+          linear-gradient(104deg, #0e1a4e 0%, #1b3277 46%, #2550af 100%);
+      }
+
+      /* ---------- auxiliary art: drifting message bubbles ---------- */
+
+      .bub {
+        position: absolute;
+        border-radius: 46px;
+        padding: 38px 48px;
+        font-size: 46px;
+        line-height: 1.34;
+        font-weight: 450;
+        letter-spacing: -0.012em;
+        background: var(--bubble);
+        color: #0b0b12;
+      }
+
+      /* Student replies are the blue ones — same rule as a real thread:
+         only what you send is blue, everything from Paly is grey. */
+      .bub.me {
+        background: #248bf5;
+        color: #fff;
+      }
+
+      .bub b {
+        font-weight: 650;
+      }
+
+      /* Knocked back so they stay atmosphere. At full strength the grey
+         reads as content and competes with the lockup, which is the one
+         thing Apple's guidance says the auxiliary area must not do. */
+      .far {
+        filter: blur(3px);
+        opacity: 0.4;
+      }
+
+      .farther {
+        filter: blur(7px);
+        opacity: 0.26;
+      }
+
+      /* ---------- art safe area ---------- */
+
+      .safe {
+        position: absolute;
+        left: 1097px;
+        top: 493px;
+        width: 1646px;
+        height: 661px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 96px;
+      }
+
+      .icon {
+        width: 416px;
+        height: 416px;
+        flex: none;
+        border-radius: 93px; /* iOS squircle ≈ 22.37% of the side */
+        box-shadow:
+          0 50px 100px rgba(4, 10, 36, 0.52),
+          0 0 0 1.5px rgba(255, 255, 255, 0.1);
+      }
+
+      .word {
+        font-size: 212px;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.92;
+        color: #fff;
+      }
+
+      .tag {
+        margin-top: 26px;
+        font-size: 66px;
+        font-weight: 500;
+        letter-spacing: -0.021em;
+        line-height: 1.16;
+        color: rgba(233, 240, 255, 0.84);
+      }
+
+      /* ---------- finish ---------- */
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.05;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+      }
+
+      /* Vignette keeps the eye on the safe area and stops the bubbles
+         competing with the lockup. */
+      .vig {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          1900px 1100px at 50% 50%,
+          rgba(8, 14, 44, 0.46) 0%,
+          rgba(8, 14, 44, 0.16) 44%,
+          transparent 72%
+        );
+      }
+
+      /* ---------- safe-area guides (?guides only) ---------- */
+
+      .guides {
+        display: none;
+      }
+      body.show-guides .guides {
+        display: block;
+        position: absolute;
+        left: 1097px;
+        top: 493px;
+        width: 1646px;
+        height: 661px;
+        border: 4px dashed #33ff9b;
+      }
+      body.show-guides .guides::after {
+        content: "ART SAFE AREA · 1646 × 661 @ (1097, 493)";
+        position: absolute;
+        left: 0;
+        top: -54px;
+        font: 600 34px Inter, sans-serif;
+        letter-spacing: 0.06em;
+        color: #33ff9b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <!-- auxiliary art: bubbles bleed off both edges on purpose -->
+      <div class="bub farther" style="left: -150px; top: 112px; width: 780px">
+        📚 Organic Chemistry II · Key takeaway, day 2
+      </div>
+      <div class="bub far" style="left: 118px; top: 436px; width: 700px">
+        A stereocentre is a carbon with four different groups attached.
+      </div>
+      <div class="bub me far" style="left: 332px; top: 790px; width: 560px">
+        wait so diastereomers arent mirror images?
+      </div>
+      <div class="bub farther" style="left: -96px; top: 1108px; width: 720px">
+        Right — enantiomers are the mirror images.
+      </div>
+
+      <div class="bub far" style="left: 3024px; top: 92px; width: 740px">
+        Quick recall, day 4 — name three forces that pull a design out of shape.
+      </div>
+      <div class="bub me farther" style="left: 3286px; top: 520px; width: 500px">
+        ok that finally clicked
+      </div>
+      <div class="bub far" style="left: 3008px; top: 812px; width: 780px">
+        Nice — that's 4 days in a row. I'll send Thursday's before class 🔥
+      </div>
+      <div class="bub farther" style="left: 3198px; top: 1196px; width: 700px">
+        📋 Your quiz for Organic Chemistry II is ready.
+      </div>
+
+      <div class="vig"></div>
+      <div class="grain"></div>
+
+      <!-- art safe area: everything that must survive a crop -->
+      <div class="safe">
+        <img class="icon" src="../../assets/icon.png" alt="" />
+        <div>
+          <div class="word">Paly</div>
+          <div class="tag">Your lectures, texted back to you</div>
+        </div>
+      </div>
+
+      <div class="guides"></div>
+    </div>
+
+    <script>
+      if (location.search.includes("guides")) {
+        document.body.classList.add("show-guides");
+      }
+    </script>
+  </body>
+</html>

@@ -64,6 +64,37 @@ Inter is vendored in `v2-source/fonts/` (SIL Open Font License) so the export
 does not depend on the network or on whatever UI font the machine happens to
 have.
 
+## Product page header
+
+`header/product-page-header.png` is the creative asset for the new product
+page header placement, built by `header-source/` with the same pipeline and
+the same brand tokens as the screenshots.
+
+    powershell -ExecutionPolicy Bypass -File app-store-screenshots/header-source/export.ps1
+
+3840 x 1646 (21:9), PNG, no alpha — the spec is at
+developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/
+The export script asserts the dimensions and reads the PNG IHDR colour type,
+so a file that would fail Apple's validator fails the build instead.
+
+The layout is driven by Apple's two zones. The **art safe area** is only
+1646 x 661, centred at (1097, 493) — 43% of the width — and is the sole
+region guaranteed visible across devices and orientations, so the icon,
+wordmark and single line of copy sit there and nothing else does. The
+**auxiliary area** is the rest: gradient wash and drifting message bubbles,
+blurred and knocked back to 26-40% so they stay atmosphere rather than
+compete with the lockup. All of it is expendable, because narrow devices
+crop it away.
+
+Run the script with `-Guides` to also write `product-page-header-GUIDES.png`,
+which outlines the safe area. That copy is for checking composition and is
+not an upload.
+
+Two further placements use the same creative-asset system and are not built
+yet: **search results** (3:2, 1920 x 1280 up to 3840 x 2560) and the
+**universal asset** (16:9, 5244 x 2950, PNG only) which can serve both
+placements from one file.
+
 ## Earlier sets
 
 `final-framed/` is the previous set at 1284 x 2778 (the older 6.5" slot),
