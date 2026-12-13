@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!--
+  Social post art — carousels, quote cards and vertical covers.
+  Same brand tokens and pipeline as the store assets.
+
+  ?post=<key>. Sizes come from the post's `size`:
+    feed   1080 x 1350  Instagram / Facebook carousel and single posts
+    tall   1080 x 1920  TikTok photo posts, Stories, Reels covers
+
+  Copy register follows tiktok-hooks.md: lowercase, conversational, reads
+  like a student who made something rather than a company. The value-first
+  carousel (C) is the exception people actually save, so it earns its CTA
+  by being useful without one.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../v2-source/fonts/inter.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { overflow: hidden; background: #0e1a4e; }
+
+      .c {
+        position: relative;
+        overflow: hidden;
+        font-family: Inter, -apple-system, system-ui, sans-serif;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 96px 88px;
+        background:
+          radial-gradient(85% 60% at 16% 12%, rgba(82,154,238,.42), transparent 62%),
+          radial-gradient(80% 60% at 86% 88%, rgba(49,179,178,.22), transparent 64%),
+          linear-gradient(152deg, #0e1a4e 0%, #1b3277 48%, #2550af 100%);
+      }
+      .c.light {
+        background: #f3f5fb;
+        color: #0b1233;
+      }
+
+      .grain {
+        position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+      }
+
+      h1 {
+        font-size: var(--h1, 104px);
+        font-weight: 800;
+        letter-spacing: -.042em;
+        line-height: 1.02;
+      }
+      h2 {
+        font-size: 74px;
+        font-weight: 800;
+        letter-spacing: -.038em;
+        line-height: 1.06;
+        margin-bottom: 34px;
+      }
+      p {
+        font-size: 46px;
+        font-weight: 450;
+        letter-spacing: -.018em;
+        line-height: 1.34;
+        color: rgba(233,240,255,.82);
+      }
+      .light p { color: rgba(11,18,51,.66); }
+
+      .num {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        color: rgba(233,240,255,.42);
+        margin-bottom: 30px;
+      }
+      .light .num { color: rgba(11,18,51,.4); }
+
+      .accent { color: #6ee7d7; }
+      .light .accent { color: #1b3277; }
+
+      /* thread slide */
+      .thread { display: flex; flex-direction: column; gap: 26px; }
+      .b {
+        max-width: 78%;
+        border-radius: 42px;
+        padding: 30px 38px;
+        font-size: 40px;
+        line-height: 1.32;
+        font-weight: 450;
+        letter-spacing: -.014em;
+        background: #e9e9eb;
+        color: #0b0b12;
+        align-self: flex-start;
+      }
+      .b.me { background: #248bf5; color: #fff; align-self: flex-end; }
+      .b small { display: block; font-size: 32px; font-weight: 650; margin-bottom: 10px; }
+
+      /* footer lockup */
+      .foot {
+        position: absolute;
+        left: 88px; right: 88px; bottom: 76px;
+        display: flex; align-items: center; gap: 24px;
+        font-size: 34px; font-weight: 600;
+        color: rgba(233,240,255,.6);
+      }
+      .light .foot { color: rgba(11,18,51,.5); }
+      .foot img { width: 64px; height: 64px; border-radius: 22.37%; }
+
+      /* cta slide */
+      .cta { text-align: center; align-items: center; }
+      .cta img.ico { width: 232px; height: 232px; border-radius: 22.37%; margin: 0 auto 44px; box-shadow: 0 30px 70px rgba(4,10,36,.5); }
+      .cta h1 { font-size: 92px; }
+      .cta p { margin-top: 26px; }
+      .pill {
+        margin: 52px auto 0;
+        display: inline-block;
+        background: #fff; color: #10194a;
+        font-size: 40px; font-weight: 700;
+        padding: 26px 48px; border-radius: 999px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="c" id="c"></div>
+    <script>
+      const ICO = "../../assets/icon.png";
+      const foot = `<div class="foot"><img src="${ICO}"><span>paly · free on iPhone</span></div>`;
+
+      const P = {};
+
+      /* ---------- Carousel A — the transformation ---------- */
+      P["a1"] = { size: "feed", html: `
+        <div class="num">1 / 5</div>
+        <h1>a 47-slide lecture is <span class="accent">not</span> a study session</h1>${foot}` };
+      P["a2"] = { size: "feed", html: `
+        <div class="num">2 / 5</div>
+        <h2>so what happens to it?</h2>
+        <p>you skim it once after class. maybe. then it sits in your downloads folder until the night before the exam.</p>${foot}` };
+      P["a3"] = { size: "feed", html: `
+        <div class="num">3 / 5</div>
+        <h2>paly cuts it up</h2>
+        <p>one upload becomes nine short pieces, spaced across the six days before your next class — while the lecture is still fresh.</p>${foot}` };
+      P["a4"] = { size: "feed", html: `
+        <div class="num">4 / 5</div>
+        <div class="thread">
+          <div class="b"><small>📚 Organic Chemistry II · Key takeaway, day 2</small>A stereocentre is a carbon with four different groups attached.</div>
+          <div class="b me">wait so diastereomers arent mirror images?</div>
+          <div class="b">Right — enantiomers are the mirror images. Diastereomers differ at some stereocentres but not all.</div>
+        </div>${foot}` };
+      P["a5"] = { size: "feed", cls: "cta", html: `
+        <img class="ico" src="${ICO}">
+        <h1>Paly</h1>
+        <p>your lectures, texted back to you</p>
+        <div class="pill">free on the App Store</div>` };
+
+      /* ---------- Carousel B — the insight ---------- */
+      P["b1"] = { size: "feed", html: `
+        <div class="num">1 / 5</div>
+        <h1>reviewing is the only thing in school with <span class="accent">no deadline</span></h1>${foot}` };
+      P["b2"] = { size: "feed", html: `
+        <div class="num">2 / 5</div>
+        <h2>think about it</h2>
+        <p>essays have due dates. problem sets have due dates. labs have due dates.</p>${foot}` };
+      P["b3"] = { size: "feed", html: `
+        <div class="num">3 / 5</div>
+        <h2>review has none</h2>
+        <p>so it loses. every single time. to everything that does.</p>${foot}` };
+      P["b4"] = { size: "feed", html: `
+        <div class="num">4 / 5</div>
+        <h2>that's not a discipline problem</h2>
+        <p>you don't need to want it more. you need it to show up on its own, at a time you didn't choose.</p>${foot}` };
+      P["b5"] = { size: "feed", cls: "cta", html: `
+        <img class="ico" src="${ICO}">
+        <h1>Paly</h1>
+        <p>gives reviewing a deadline it can't move</p>
+        <div class="pill">free on the App Store</div>` };
+
+      /* ---------- Carousel C — value first, light theme ---------- */
+      P["c1"] = { size: "feed", cls: "light", html: `
+        <div class="num">1 / 5</div>
+        <h1>3 study habits that survive a <span class="accent">whole semester</span></h1>${foot}` };
+      P["c2"] = { size: "feed", cls: "light", html: `
+        <div class="num">01</div>
+        <h2>review the day after, not the night before</h2>
+        <p>forgetting is steepest in the first 24 hours. one pass the next day is worth several the week of the exam.</p>${foot}` };
+      P["c3"] = { size: "feed", cls: "light", html: `
+        <div class="num">02</div>
+        <h2>short and often beats long and rare</h2>
+        <p>ten minutes on six days does more than an hour once. the gaps are doing the work, not the minutes.</p>${foot}` };
+      P["c4"] = { size: "feed", cls: "light", html: `
+        <div class="num">03</div>
+        <h2>test yourself instead of re-reading</h2>
+        <p>re-reading feels like learning because the page looks familiar. recognising something isn't the same as recalling it.</p>${foot}` };
+      P["c5"] = { size: "feed", cls: "light", html: `
+        <div class="num">5 / 5</div>
+        <h2>all three are just scheduling</h2>
+        <p>which is the boring part, and the part nobody keeps doing. paly does that bit for you — free on iPhone.</p>${foot}` };
+
+      /* ---------- quote cards ---------- */
+      P["q1"] = { size: "feed", html: `<h1>I didn't study more than you.<br><span class="accent">I studied on a tuesday.</span></h1>${foot}` };
+      P["q2"] = { size: "feed", html: `<h1>nothing for two weeks<br>then <span class="accent">everything</span><br>the night before</h1>${foot}` };
+      P["q3"] = { size: "feed", html: `<h1>my notes <span class="accent">text me</span> now</h1>${foot}` };
+
+      /* ---------- vertical covers, TikTok photo + Stories ---------- */
+      P["v1"] = { size: "tall", vars: { h1: "128px" }, html: `
+        <h1>my notes<br><span class="accent">text me</span><br>now</h1>${foot}` };
+      P["v2"] = { size: "tall", vars: { h1: "118px" }, html: `
+        <h1>watch a 47-slide lecture become <span class="accent">a week of studying</span></h1>${foot}` };
+      P["v3"] = { size: "tall", vars: { h1: "112px" }, html: `
+        <h1>reviewing is the only thing in school with <span class="accent">no deadline</span></h1>${foot}` };
+
+      const SIZES = { feed: [1080, 1350], tall: [1080, 1920] };
+
+      const key = new URLSearchParams(location.search).get("post") || "a1";
+      const p = P[key];
+      if (!p) throw new Error("unknown post: " + key);
+      const [w, h] = SIZES[p.size];
+
+      const c = document.getElementById("c");
+      for (const el of [document.documentElement, document.body, c]) {
+        el.style.width = w + "px";
+        el.style.height = h + "px";
+      }
+      if (p.cls) c.className = "c " + p.cls;
+      for (const [k, v] of Object.entries(p.vars || {})) c.style.setProperty("--" + k, v);
+      c.innerHTML = p.html + '<div class="grain"></div>';
+    </script>
+  </body>
+</html>
