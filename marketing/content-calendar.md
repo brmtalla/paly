@@ -181,64 +181,75 @@ work there as images, but only inside a comment that was useful first.
 
 ## What's queued right now
 
-Scheduled 14 Dec 2026, all at **5:00 PM Eastern**, one a day on both
-surfaces. Nothing here has been published yet.
+Scheduled 14 Dec 2026, all at **5:00 PM Eastern**, one a day per surface.
+Nothing here has been published yet.
 
-| Date | TikTok | Facebook Page |
-| ---- | ------ | ------------- |
-| Sun 14 Dec | — | carousel B (deadline) |
-| Mon 15 Dec | carousel B (deadline) | carousel C (habits) |
-| Tue 16 Dec | `vertical-no-deadline` | carousel A (lecture) |
-| Wed 17 Dec | carousel C (habits) | `quote-notes-text-me` |
-| Thu 18 Dec | `vertical-notes-text-me` | `quote-night-before` |
-| Fri 19 Dec | carousel A (lecture) | `quote-tuesday` |
-| Sat 20 Dec | `vertical-47-slides` | — |
+| Date | TikTok | Instagram | Facebook Page |
+| ---- | ------ | --------- | ------------- |
+| Sun 14 Dec | — | carousel B (deadline) | carousel B (deadline) |
+| Mon 15 Dec | carousel B (deadline) | carousel C (habits) | carousel C (habits) |
+| Tue 16 Dec | `vertical-no-deadline` | carousel A (lecture) | carousel A (lecture) |
+| Wed 17 Dec | carousel C (habits) | `quote-notes-text-me` | `quote-notes-text-me` |
+| Thu 18 Dec | `vertical-notes-text-me` | `quote-night-before` | `quote-night-before` |
+| Fri 19 Dec | carousel A (lecture) | `quote-tuesday` | `quote-tuesday` |
+| Sat 20 Dec | `vertical-47-slides` | — | — |
+| Mon 21 Dec | `quote-tuesday` ♫ *So Fresh, So Clean* (Outkast) | — | — |
 
-Captions come from the bank above, one per post, no repeats across a
-surface. TikTok posts carry `#studytok #collegelife #studytips #examprep`
-and a plain-language "it's called Paly, free on the App Store" — the hook
-lives in the title field, which is what actually shows on the FYP card.
+Captions come from the bank above. Instagram and Facebook run the same post
+the same day. TikTok posts carry `#studytok #collegelife #studytips
+#examprep` and a plain "it's called Paly, free on the App Store"; the hook
+goes in the title field, which is what shows on the FYP card. Instagram
+posts end "free on iPhone, link in bio" plus `#studytips #studygram
+#collegelife #examprep`.
 
-**Nothing has a sound.** TikTok defaulted every one to Original sound
-(silence). Trending audio is the single cheapest reach multiplier on that
-platform and it has to be picked by hand, in the app, close to the day —
-open each scheduled post and add one before it fires.
+**Sounds.** Only 21 Dec has one. The six TikToks for 15–20 Dec went out on
+silent Original sound, and TikTok refuses edits to scheduled posts
+("Scheduled posts cannot be edited"). Adding a sound to those means
+re-uploading each one with a sound and deleting the silent original.
 
 ---
 
 ## What can and can't be scheduled from a desktop browser
 
-Worked out the hard way on 14 Dec 2026. This is the part that decides the
-workflow, so it is written down rather than rediscovered.
+Worked out the hard way on 14 Dec 2026.
 
 | Surface | Upload | Schedule | Horizon |
 | ------- | ------ | -------- | ------- |
 | TikTok Studio → **Photos** tab | yes | yes | 10 days |
 | Facebook Page composer | yes | yes | ~29 days |
-| Meta Business Suite | **no** | yes | — |
+| Meta Business Suite | yes | yes — Instagram, Facebook, or both | not measured |
 | Instagram web | yes | **no** | — |
 
-**TikTok Studio has a Photos tab** next to Videos, and it takes carousels
-up to 35 images. The Videos tab's file input only accepts video, which is
-easy to mistake for "TikTok photo posts are phone-only". They are not.
-Scheduling needs a one-time consent ("allow your video to be saved for
-scheduled posting"); after that the Schedule radio sits under Settings.
-Max 10 days ahead, so the queue has to be topped up weekly.
+**TikTok Studio**
+- The **Photos** tab sits next to Videos and takes carousels of up to 35
+  images. The Videos tab only accepts video, so it looks like photo posts
+  are phone-only. They aren't.
+- **Pick the sound before scheduling.** "+ Add sound" sits under
+  Description. It has a For You list and a search across the full library
+  (the account is personal for exactly this reason). Once a post is
+  scheduled it can't be edited.
+- Scheduling needs a one-time consent the first time. The time picker
+  works in 24-hour time.
 
-**Meta Business Suite can target Facebook and Instagram in one scheduled
-post** — which is the right tool in principle — but its "Add photo/video"
-button opens a native OS file dialog through the File System Access API
-rather than an `<input type=file>`. There is no DOM input to attach a file
-to, so it cannot be driven from here. Useful by hand, useless to automate.
+**Meta Business Suite**
+- Use this for Instagram. Business Suite composer → Post to → untick the
+  Facebook Page for an Instagram-only post. If you leave both ticked, the
+  Page gets a second copy of whatever is already queued there.
+- "Add photo/video" makes a detached `<input type=file>` and calls
+  `.click()` on it without adding it to the page. That's why a DOM probe
+  finds no input. Patching `HTMLInputElement.prototype.click` to append the
+  input to `document.body` first turns it into an ordinary file input that
+  can be filled.
+- The date box takes typed `mm/dd/yyyy`. The time box is segmented: type
+  hour, Right, minutes, Right, `P`.
+- After you press Schedule, it offers a paid boost. Choose **Maybe later**.
+- The first carousel spun on "Scheduling your post" for minutes but had
+  already saved. Check the Planner before you retry.
 
-**A scheduled Facebook post never reaches Instagram.** The Page composer
-has a "Share to Instagram" toggle and it will happily turn on — but the
-moment a schedule is set, it greys out to Off. Confirmed on every post.
-Instagram cross-posting only works on *publish now*.
+**Facebook Page composer**
+- A scheduled post never reaches Instagram. The "Share to Instagram"
+  toggle greys to Off as soon as a schedule is set. Use Business Suite.
 
-**Instagram web has no scheduler at all.** Advanced settings contains
-exactly two options (hide like counts, turn off commenting). The upload
-and 4:5 crop flow works fine, but the only button at the end is Share.
-
-So Instagram is the gap: it can only be posted to immediately, by hand or
-from the phone. Everything else runs off a queue.
+**Instagram web**
+- There is no scheduler. Advanced settings holds two options and the only
+  final button is Share. Schedule through Business Suite instead.

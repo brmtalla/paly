@@ -252,16 +252,19 @@ mainstream catalogue is licensed for personal, non-commercial use:
 
 ## Queue, 14 December 2026
 
-Twelve posts are scheduled and none are published — six on TikTok (15–20
-Dec) and six on the Facebook Page (14–19 Dec), one a day each at 5:00 PM
-Eastern. The full mapping, the captions, and what each platform's web
-scheduler can and cannot do are in
+Nineteen posts are scheduled and none are published, one a day per surface
+at 5:00 PM Eastern:
+
+- TikTok: 15–21 Dec (7 posts)
+- Instagram: 14–19 Dec (6 posts), via Meta Business Suite
+- Facebook Page: 14–19 Dec (6 posts)
+
+The full mapping, captions, and the per-platform scheduling notes are in
 [`content-calendar.md`](content-calendar.md).
 
-Two things need a human:
+Open items:
 
-- **Sounds.** Every TikTok post defaulted to silent Original sound. Add a
-  trending one by hand before each fires.
-- **Instagram.** There is no web scheduler, so nothing is queued there.
-  Posting to Instagram has to be done live, from the phone or the web
-  composer, on the day.
+- **Sounds on the 15–20 Dec TikToks.** They're silent, and scheduled
+  TikToks can't be edited. Adding a sound means re-uploading each one with
+  the sound and deleting the silent original.
+- **Top-ups.** Meta runs out after 19 Dec and TikTok after 21 Dec.
