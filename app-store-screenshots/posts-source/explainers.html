@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <!--
   Explainer carousels: teach one real thing, then show the app doing it.
+    d  the forgetting curve (Ebbinghaus, 1885)
+    e  re-reading vs testing yourself (Roediger & Karpicke, 2006)
+    f  the Leitner box (1972) and spaced-repetition history
+    g  how paly works, step by step
   Second generation of the social art, after the text-only carousels in
   index.html read as "what does this app even do?".
 
@@ -143,6 +147,108 @@
         white-space: nowrap;
       }
 
+      /* ---------- shared bits for sets E–G ---------- */
+      .x-device { transform-origin: 50% 0; }
+      .x-hl { background: #fbc54f; color: #1a1300; padding: 0 12px; margin: 0 -4px; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .x-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 140px; }
+      .tall .x-tile { padding: 38px 40px; }
+      .tall .x-tile div { font-size: 36px; }
+      .tall .x-tile div strong { font-size: 42px; }
+      .tall .x-tile b { width: 104px; height: 104px; font-size: 50px; }
+
+      .x-why {
+        margin-top: 26px; font-size: 30px; line-height: 1.36; font-weight: 500; color: rgba(233,240,255,.92);
+        background: rgba(110,231,215,.1); border-left: 6px solid #6ee7d7; border-radius: 10px 22px 22px 10px; padding: 18px 24px;
+      }
+      .x-why b { display: block; font-size: 22px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #6ee7d7; margin-bottom: 6px; }
+
+      /* notes page, highlighted to death */
+      .x-notes { position: relative; flex: 1; margin: 48px 0 150px; }
+      .x-paper {
+        position: absolute; inset: 0 44px; overflow: hidden;
+        background-color: #fbfaf4; border-radius: 16px; transform: rotate(-2.5deg);
+        box-shadow: 0 40px 90px rgba(2,6,28,.5);
+        padding: 50px 54px 0 100px;
+        background-image: linear-gradient(90deg, transparent 74px, rgba(229,115,115,.6) 74px 77px, transparent 77px);
+      }
+      .x-ptitle { font-family: "Segoe Print", "Bradley Hand", cursive; font-size: 34px; font-weight: 700; color: #1b2550; margin-bottom: 34px; }
+      .x-ln { position: relative; height: 15px; border-radius: 8px; background: #b9bfd0; margin-bottom: 27px; }
+      .x-ln.hl::before { content: ""; position: absolute; left: -10px; right: -10px; top: -11px; bottom: -11px; background: rgba(255,214,0,.5); border-radius: 3px; }
+      .x-gap { height: 22px; }
+      .x-tag {
+        position: absolute; right: 8px; top: -26px; z-index: 2;
+        background: #fbc54f; color: #1a1300; font-size: 34px; font-weight: 800;
+        padding: 18px 32px; border-radius: 999px; transform: rotate(6deg); box-shadow: 0 18px 40px rgba(2,6,28,.4);
+      }
+
+      /* three study conditions */
+      .x-cond { margin-top: 56px; display: flex; flex-direction: column; gap: 20px; }
+      .x-crow { display: grid; grid-template-columns: 190px repeat(4, 1fr); gap: 12px; align-items: center; }
+      .x-crow b { font-size: 32px; font-weight: 750; }
+      .x-crow i { font-style: normal; height: 80px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 750; }
+      .tall .x-crow i { height: 116px; font-size: 32px; }
+      .x-crow i.r { background: #8a93ad; color: #10183a; }
+      .x-crow i.t { background: #6ee7d7; color: #072b2a; }
+      .x-then {
+        margin-top: 34px; font-size: 32px; line-height: 1.38; font-weight: 600; padding: 24px 30px; border-radius: 26px;
+        background: rgba(251,197,79,.12); border: 1.5px solid rgba(251,197,79,.4);
+      }
+      .x-then b { color: #fbc54f; }
+
+      /* timeline */
+      .x-tl { margin-top: 54px; }
+      .x-ev { display: grid; grid-template-columns: 130px 1fr; column-gap: 48px; position: relative; padding-bottom: 40px; }
+      .tall .x-ev { padding-bottom: 66px; }
+      .x-ev::before { content: ""; position: absolute; left: 152px; top: 24px; bottom: -20px; width: 4px; background: rgba(110,231,215,.3); }
+      .x-ev:last-child::before { display: none; }
+      .x-ev::after { content: ""; position: absolute; left: 144px; top: 14px; width: 20px; height: 20px; border-radius: 50%; background: #6ee7d7; box-shadow: 0 0 0 7px rgba(110,231,215,.18); }
+      .x-ev > b { font-size: 40px; font-weight: 800; color: #6ee7d7; letter-spacing: -.02em; line-height: 1.15; }
+      .x-ev > div { font-size: 32px; line-height: 1.32; color: rgba(233,240,255,.82); font-weight: 500; }
+      .tall .x-ev > div { font-size: 36px; }
+      .x-ev strong { display: block; color: #fff; font-size: 38px; font-weight: 800; margin-bottom: 2px; }
+      .x-ev strong img { width: 46px; height: 46px; border-radius: 22%; vertical-align: -9px; margin-right: 10px; }
+      .x-ev.now > b { color: #fbc54f; }
+      .x-ev.now::after { background: #fbc54f; box-shadow: 0 0 0 7px rgba(251,197,79,.2); }
+      .x-ev.now > div { background: rgba(255,255,255,.08); border: 1.5px solid rgba(251,197,79,.4); border-radius: 26px; padding: 20px 26px; margin-top: -20px; }
+
+      /* upload → pieces → text */
+      .x-flow { margin-top: 48px; display: flex; flex-direction: column; }
+      .tall .x-flow { margin-top: 76px; }
+      .x-doc { display: flex; align-items: center; gap: 26px; background: #fff; color: #111; border-radius: 30px; padding: 24px 30px; box-shadow: 0 24px 60px rgba(2,6,28,.35); }
+      .x-pdf { flex: none; width: 80px; height: 100px; border-radius: 12px; background: #e5484d; color: #fff; font-weight: 800; font-size: 24px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; }
+      .x-doc b { display: block; font-size: 32px; font-weight: 750; letter-spacing: -.015em; }
+      .x-doc span { font-size: 26px; color: #6b7090; font-weight: 500; }
+      .x-down { text-align: center; font-size: 56px; color: #6ee7d7; font-weight: 800; line-height: 1; margin: 22px 0; }
+      .tall .x-down { margin: 40px 0; font-size: 64px; }
+      .x-minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .x-mini { background: #fff; border-radius: 22px; padding: 20px; box-shadow: 0 20px 50px rgba(2,6,28,.3); }
+      .tall .x-mini { padding: 26px 22px; }
+      .x-mini em { font-style: normal; display: inline-block; font-size: 19px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: #eef0ff; color: #4f46e5; margin-bottom: 8px; }
+      .x-mini em.rc { background: #fff4dc; color: #b7791f; }
+      .x-mini i { display: block; height: 13px; border-radius: 7px; background: #d9dcea; margin-top: 12px; }
+      .tall .x-mini i { height: 15px; margin-top: 16px; }
+      .x-mini i.s { width: 60%; }
+      .feed .x-down { font-size: 40px; margin: 10px 0; }
+      .feed .x-doc { padding: 16px 24px; }
+      .feed .x-pdf { width: 60px; height: 76px; font-size: 19px; padding-bottom: 8px; }
+      .feed .x-mini { padding: 14px 16px 16px; }
+
+      /* notification banner */
+      .x-banner {
+        display: flex; gap: 22px; align-items: flex-start; text-align: left;
+        background: rgba(246,246,250,.97); color: #111; border-radius: 40px; padding: 26px 30px;
+        box-shadow: 0 30px 70px rgba(2,10,30,.5);
+      }
+      .x-mi { flex: none; width: 72px; height: 72px; border-radius: 18px; background: linear-gradient(#5df27a, #28c840); display: flex; align-items: center; justify-content: center; }
+      .x-bt { flex: 1; min-width: 0; }
+      .x-bh { display: flex; justify-content: space-between; align-items: baseline; font-size: 29px; }
+      .x-bh b { font-weight: 750; }
+      .x-bh span { color: #8a8a95; font-size: 24px; }
+      .x-bb { margin-top: 6px; font-size: 28px; line-height: 1.34; color: #222; }
+      .feed .x-banner { padding: 20px 24px; border-radius: 34px; }
+      .feed .x-mi { width: 60px; height: 60px; border-radius: 15px; }
+      .feed .x-bb { font-size: 26px; }
+
       /* ---------- footer lockup ---------- */
       .x-foot {
         position: absolute; left: 84px; bottom: 66px;
@@ -186,9 +292,9 @@
         `<div class="x-count">${n} / ${of}</div></div>`;
 
       /* phone with a screen from screens.js, bleeding off the bottom */
-      function phone(screen, note) {
+      function phone(screen, note, tilt = 0) {
         return `<div class="x-stage">
-          <div class="x-device"><div class="x-screen">${SCREENS[screen]()}</div></div>
+          <div class="x-device" style="transform:translateX(-50%) rotate(${tilt}deg)"><div class="x-screen">${SCREENS[screen]()}</div></div>
           ${note || ""}
         </div>`;
       }
@@ -300,9 +406,37 @@
         </div>`;
       }
 
-      /* ---------------- carousel D — the forgetting curve ---------------- */
+      /* ---------------- shared pieces ---------------- */
       const N = 8;
       const POSTS = {};
+      const CLS = {};
+
+      const BUBBLE = `<svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.5 21l4.2-2.3c1 .2 2.1.3 3.3.3 5.5 0 10-3.6 10-8s-4.5-8-10-8Z" fill="#fff"/></svg>`;
+
+      /* a text arriving, formatted the way formatPromptMessage sends it */
+      const banner = (body, style = "") =>
+        `<div class="x-banner" style="${style}"><div class="x-mi">${BUBBLE}</div><div class="x-bt">` +
+        `<div class="x-bh"><b>Paly</b><span>now</span></div><div class="x-bb">${body}</div></div></div>`;
+
+      const why = (t) => `<div class="x-why"><b>why it works</b>${t}</div>`;
+
+      const tiles = (rows) =>
+        `<div class="x-tiles">${rows
+          .map(([e, s, t]) => `<div class="x-tile"><b>${e}</b><div><strong>${s}</strong>${t}</div></div>`)
+          .join("")}</div>`;
+
+      function cta(key, tag, steps, fine = "free to download · iPhone · texting is part of Pro") {
+        CLS[key] = "center x-cta";
+        POSTS[key] = () => `
+          <img class="ico" src="${ICO}">
+          <h1>Paly</h1>
+          <p class="x-p">${tag}</p>
+          <div class="x-list">${steps.map((s, i) => `<div><i>${i + 1}</i>${s}</div>`).join("")}</div>
+          <br><div class="x-btn">search “Paly” on the App Store</div>
+          <p class="x-fine">${fine}</p>`;
+      }
+
+      /* ---------------- carousel D — the forgetting curve ---------------- */
 
       POSTS.d1 = () => `
         ${head("study science · 1885", 1, N)}
@@ -323,11 +457,11 @@
         ${head("but your lectures aren't nonsense", 3, N)}
         <h2>real material fades slower. <span class="x-acc">it still fades.</span></h2>
         <p class="x-p">the shape of the curve holds up for real coursework. three things follow from it:</p>
-        <div class="x-tiles">
-          <div class="x-tile"><b>⏱</b><div><strong>the first day matters most</strong>that's where the curve drops hardest</div></div>
-          <div class="x-tile"><b>🔁</b><div><strong>each review slows the drop</strong>so the next gap can be longer</div></div>
-          <div class="x-tile"><b>🌙</b><div><strong>cramming skips the spacing</strong>one big session can't do what five small ones do</div></div>
-        </div>
+        ${tiles([
+          ["⏱", "the first day matters most", "that's where the curve drops hardest"],
+          ["🔁", "each review slows the drop", "so the next gap can be longer"],
+          ["🌙", "cramming skips the spacing", "one big session can't do what five small ones do"],
+        ])}
         ${TALL ? week() : ""}
         ${foot}`;
 
@@ -342,7 +476,7 @@
       POSTS.d5 = () => `
         ${head("so paly does the spacing", 5, N, "#fbc54f")}
         <h2>upload a lecture once</h2>
-        <p class="x-p">it becomes takeaways, recall prompts and flashcards, spread over the days before your next class.</p>
+        <p class="x-p">it becomes short takeaways and recall prompts, spread over the days before your next class.</p>
         ${phone("chunks", `<div class="x-note" style="right:${TALL ? 10 : 0}px;top:-26px;transform:rotate(3deg)">day 1 → day 4, done for you</div>`)}`;
 
       POSTS.d6 = () => `
@@ -357,19 +491,306 @@
         <p class="x-p">while there's still time to fix it, not the night before.</p>
         ${phone("quiz")}`;
 
-      POSTS.d8 = () => `
-        <img class="ico" src="${ICO}">
-        <h1>Paly</h1>
-        <p class="x-p">spaced repetition that fits in your texts</p>
-        <div class="x-list">
-          <div><i>1</i>upload your lecture slides</div>
-          <div><i>2</i>get small reviews, spaced out</div>
-          <div><i>3</i>quiz yourself before class</div>
-        </div>
-        <br><div class="x-btn">search “Paly” on the App Store</div>
-        <p class="x-fine">free to download · iPhone · texting is part of Pro</p>`;
+      cta("d8", "spaced repetition that fits in your texts",
+        ["upload your lecture slides", "get small reviews, spaced out", "quiz yourself before class"]);
 
-      const CLS = { d8: "center x-cta" };
+      /* ---------------- carousel E — re-reading vs testing yourself ---------------- */
+
+      // Roediger & Karpicke (2006), Psychological Science, experiment 2 (n = 180):
+      // proportion of idea units recalled, 5 minutes and 1 week after studying.
+      const RK = [
+        ["group A", "read 4×", 83, 40],
+        ["group B", "read 3×, recall 1×", 78, 56],
+        ["group C", "read 1×, recall 3×", 71, 61],
+      ];
+
+      function barsChart(week) {
+        const cw = 912, ch = TALL ? 980 : 560, B = 128, T = 96;
+        const y = (v) => T + (1 - v / 100) * (ch - T - B);
+        const gw = cw / 3, bw = TALL ? 112 : 96, gap = 18;
+        const fs = TALL ? 38 : 32;
+        let out = `<line x1="0" x2="${cw}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.25)" stroke-width="2"/>`;
+        RK.forEach(([g, lbl, a, b], i) => {
+          const cx = gw * i + gw / 2, x1 = cx - bw - gap / 2, x2 = cx + gap / 2;
+          const aWin = !week && i === 0;
+          const aFill = week ? "rgba(233,240,255,.2)" : aWin ? "#fbc54f" : "rgba(233,240,255,.75)";
+          const aText = week ? "rgba(233,240,255,.4)" : aWin ? "#fbc54f" : "#fff";
+          out += `<rect x="${x1}" y="${y(a)}" width="${bw}" height="${y(0) - y(a)}" rx="14" fill="${aFill}"/>
+            <text x="${x1 + bw / 2}" y="${y(a) - 16}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${aText}">${a}%</text>`;
+          if (week) {
+            const c = i === 2 ? "#fbc54f" : "#6ee7d7";
+            out += `<rect x="${x2}" y="${y(b)}" width="${bw}" height="${y(0) - y(b)}" rx="14" fill="${c}"/>
+              <text x="${x2 + bw / 2}" y="${y(b) - 16}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${c}">${b}%</text>`;
+          } else {
+            out += `<rect x="${x2}" y="${y(60)}" width="${bw}" height="${y(0) - y(60)}" rx="14" fill="none" stroke="rgba(233,240,255,.3)" stroke-width="3" stroke-dasharray="10 10"/>
+              <text x="${x2 + bw / 2}" y="${y(30) + 18}" text-anchor="middle" font-size="54" font-weight="800" fill="rgba(233,240,255,.3)">?</text>`;
+          }
+          out += `<text x="${cx}" y="${y(0) + 44}" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">${g}</text>`;
+          lbl.split(", ").forEach((w, k) => {
+            out += `<text x="${cx}" y="${y(0) + 80 + k * 30}" text-anchor="middle" font-size="24" font-weight="600" fill="rgba(233,240,255,.6)">${w}</text>`;
+          });
+        });
+        out += `<rect x="0" y="4" width="28" height="28" rx="7" fill="${week ? "rgba(233,240,255,.3)" : "rgba(233,240,255,.75)"}"/>
+          <text x="40" y="27" font-size="26" font-weight="700" fill="rgba(233,240,255,.75)">5 minutes later</text>
+          <rect x="290" y="4" width="28" height="28" rx="7" fill="#6ee7d7"/>
+          <text x="330" y="27" font-size="26" font-weight="700" fill="#6ee7d7">1 week later</text>`;
+        return `<svg viewBox="0 0 ${cw} ${ch}">${out}</svg>`;
+      }
+
+      function notesPage() {
+        const L = [[92,1],[74,1],[0],[86,0],[60,1],[0],[90,1],[72,1],[82,1],[0],[66,1],[88,0],[54,1],[0],[80,1],[92,1],[68,1],[84,0],[58,1],[0],[76,1],[90,1],[64,0],[86,1]];
+        return `<div class="x-notes"><div class="x-paper">
+          <div class="x-ptitle">Lecture 9 — Systems in practice</div>
+          ${L.map(([w, h]) => (w ? `<div class="x-ln${h ? " hl" : ""}" style="width:${w}%"></div>` : `<div class="x-gap"></div>`)).join("")}
+        </div><div class="x-tag">re-read #4 ✓</div></div>`;
+      }
+
+      POSTS.e1 = () => `
+        ${head("study science · 2006", 1, N)}
+        <h1>the study method that <span class="x-hl">feels the best</span> works the worst</h1>
+        <p class="x-p">it's re-reading your notes. here's the experiment that caught it.</p>
+        ${notesPage()}
+        ${foot}${swipe}`;
+
+      POSTS.e2 = () => `
+        ${head("the experiment", 2, N)}
+        <h2>180 students. one passage. <span class="x-acc">three ways</span> to study it.</h2>
+        <div class="x-mid">
+          <div class="x-cond" style="margin-top:0">
+            ${RK.map(([g], i) => `<div class="x-crow"><b>${g}</b>${[...["rrrr", "rrrt", "rttt"][i]]
+              .map((c) => (c === "r" ? `<i class="r">read</i>` : `<i class="t">recall</i>`))
+              .join("")}</div>`).join("")}
+          </div>
+          <p class="x-p">recall = close the page and write down everything you remember.</p>
+          <div class="x-then">then everyone was tested: <b>5&nbsp;minutes</b> later, and again <b>1&nbsp;week</b> later.</div>
+        </div>
+        ${foot}`;
+
+      POSTS.e3 = () => `
+        ${head("5 minutes later", 3, N)}
+        <h2>re-reading wins. <span class="x-amb">obviously.</span></h2>
+        <div class="x-chart">${barsChart(false)}</div>
+        ${foot}`;
+
+      POSTS.e4 = () => `
+        ${head("1 week later", 4, N)}
+        <h2>it <span class="x-acc">flips</span></h2>
+        <p class="x-p">group A dropped 43 points. group C dropped 10.</p>
+        <div class="x-chart" style="margin-top:20px">${barsChart(true)}
+          <p class="x-src">Roediger &amp; Karpicke, <i>Psychological Science</i> (2006), experiment 2. % of the passage
+          recalled. group C read it 3.4 times on average, group A 14.2 times.</p>
+        </div>
+        ${foot}`;
+
+      POSTS.e5 = () => `
+        ${head("the worst part", 5, N)}
+        <h2>group A was the <span class="x-amb">most confident</span> they'd remember it</h2>
+        <p class="x-p">a page you've read 4 times looks familiar, so it feels learned. recognising it isn't recalling it.</p>
+        <div class="x-mid" style="padding-bottom:150px">
+          <div class="x-week-t" style="margin:0">try this instead</div>
+          ${tiles([
+            ["📕", "close the notes, then write", "everything you remember. then check what you missed."],
+            ["❓", "turn headings into questions", "“mitosis” becomes “what are the stages of mitosis?”"],
+            ["🎯", "answer before you look", "a wrong guess still shows you what to fix."],
+          ]).replace('class="x-tiles"', 'class="x-tiles" style="margin-top:22px"')}
+        </div>
+        ${foot}`;
+
+      POSTS.e6 = () => `
+        ${head("so paly asks instead", 6, N, "#fbc54f")}
+        <h2>your lecture, turned into <span class="x-acc">questions</span></h2>
+        <p class="x-p">upload the slides once. recall prompts land on the days before class, so you're answering, not re-reading.</p>
+        ${phone("study", `<div class="x-note" style="left:${TALL ? 0 : -10}px;top:-30px;transform:rotate(-4deg)">answer first, then check</div>`, -2)}`;
+
+      POSTS.e7 = () => `
+        ${head("paly pro", 7, N, "#fbc54f")}
+        <h2>and the questions <span class="x-acc">text you</span></h2>
+        <p class="x-p">between classes, on the bus, in line for coffee. no app to remember to open.</p>
+        ${phone("today", banner(
+          "📚 Applied Systems Design · Quick recall, day 4<br>• Name the three forces that pull a design out of shape.",
+          `position:absolute;z-index:4;left:-12px;right:-12px;top:${TALL ? 170 : 120}px`))}`;
+
+      cta("e8", "stop re-reading. start getting asked.",
+        ["upload your lecture slides", "answer short recall prompts", "quiz yourself before class"]);
+
+      /* ---------------- carousel F — the Leitner box ---------------- */
+
+      function leitnerBox(rules) {
+        const cw = 912, ch = rules ? (TALL ? 780 : 530) : (TALL ? 700 : 430);
+        const rel = [1, 1.3, 1.7, 2.2, 2.8], sum = rel.reduce((a, b) => a + b, 0);
+        const bx = 16, bw = cw - 32;
+        const boxTop = Math.round(ch * (rules ? 0.44 : 0.42));
+        const boxH = Math.round(ch * (rules ? 0.3 : 0.5));
+        const peekMax = boxH * 0.62;
+        const sched = ["daily", "2 days", "4 days", "weekly", "2 weeks"];
+        const counts = [2, 3, 5, 6, 9];
+        const fills = ["#ffffff", "#fbf6e6", "#eef8f6", "#f4f1ff"];
+        const cells = [];
+        let cx = bx;
+        rel.forEach((r) => { const w = (bw * r) / sum; cells.push([cx, w]); cx += w; });
+        let out = `<defs>
+          <marker id="ah-t" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6ee7d7"/></marker>
+          <marker id="ah-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fbc54f"/></marker>
+        </defs>`;
+        // cards first, so the front wall hides their lower halves
+        cells.forEach(([x, w], i) => {
+          const n = counts[i];
+          for (let k = 0; k < n; k++) {
+            const cardW = Math.max(w - 28, 40);
+            const peek = peekMax * (0.35 + (0.65 * (n - k)) / n);
+            const top = boxTop - peek;
+            const ox = x + 14 + ((k % 3) - 1) * 3;
+            const rot = (((k * 5 + i * 3) % 7) - 3) * 0.7;
+            out += `<g transform="rotate(${rot.toFixed(2)} ${(ox + cardW / 2).toFixed(1)} ${boxTop + boxH})">
+              <rect x="${ox.toFixed(1)}" y="${top.toFixed(1)}" width="${cardW.toFixed(1)}" height="${(boxH + peek).toFixed(1)}" rx="6" fill="${fills[(k + i) % fills.length]}" stroke="rgba(14,26,78,.22)" stroke-width="1.5"/>
+              <line x1="${(ox + 8).toFixed(1)}" x2="${(ox + cardW - 8).toFixed(1)}" y1="${(top + 16).toFixed(1)}" y2="${(top + 16).toFixed(1)}" stroke="#e57373" stroke-width="2.5"/>
+            </g>`;
+          }
+        });
+        out += `<rect x="${bx}" y="${boxTop}" width="${bw}" height="${boxH}" rx="18" fill="#e8ecf8"/>`;
+        cells.forEach(([x, w], i) => {
+          if (i) out += `<line x1="${x}" x2="${x}" y1="${boxTop}" y2="${boxTop + boxH}" stroke="#b9c3e0" stroke-width="4"/>`;
+          const mid = x + w / 2;
+          out += `<text x="${mid}" y="${boxTop + boxH * (rules ? 0.5 : 0.6)}" text-anchor="middle" font-size="${TALL ? 66 : 50}" font-weight="800" fill="#3730a3">${i + 1}</text>`;
+          if (rules) out += `<text x="${mid}" y="${boxTop + boxH * 0.5 + (TALL ? 46 : 34)}" text-anchor="middle" font-size="${TALL ? 24 : 19}" font-weight="700" fill="#5a6390">${sched[i]}</text>`;
+        });
+        out += `<rect x="${bx}" y="${boxTop}" width="${bw}" height="${boxH}" rx="18" fill="none" stroke="#b9c3e0" stroke-width="4"/>`;
+        if (rules) {
+          const m = (i) => cells[i][0] + cells[i][1] / 2;
+          const lift = TALL ? 150 : 110, fz = TALL ? 30 : 26;
+          const yTop = boxTop - peekMax - 24;
+          out += `<path d="M${m(1)} ${yTop} Q ${(m(1) + m(2)) / 2} ${yTop - lift} ${m(2)} ${yTop}" fill="none" stroke="#6ee7d7" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-t)"/>
+            <text x="${(m(1) + m(2)) / 2}" y="${yTop - lift / 2 - 22}" text-anchor="middle" font-size="${fz}" font-weight="800" fill="#6ee7d7">✓ right: up a box</text>`;
+          const yBot = boxTop + boxH + 24;
+          out += `<path d="M${m(3)} ${yBot} Q ${(m(3) + m(0)) / 2} ${yBot + lift} ${m(0)} ${yBot}" fill="none" stroke="#fbc54f" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-a)"/>
+            <text x="${(m(3) + m(0)) / 2}" y="${yBot + lift / 2 + 46}" text-anchor="middle" font-size="${fz}" font-weight="800" fill="#fbc54f">✗ wrong: back to box 1</text>`;
+        }
+        return `<svg viewBox="0 0 ${cw} ${ch}">${out}</svg>`;
+      }
+
+      POSTS.f1 = () => `
+        ${head("history · 1972", 1, N)}
+        <h1>in 1972 a journalist sorted his flashcards into <span class="x-acc">a box with 5 slots</span></h1>
+        <p class="x-p">it's still how the best study apps work.</p>
+        <div class="x-chart">${leitnerBox(false)}</div>
+        ${foot}${swipe}`;
+
+      POSTS.f2 = () => `
+        ${head("the leitner box", 2, N)}
+        <h2>right answer: the card moves up. wrong: <span class="x-amb">back to box 1.</span></h2>
+        <div class="x-chart">${leitnerBox(true)}
+          <p class="x-src">a common modern schedule. Sebastian Leitner's own box (<i>So lernt man lernen</i>, 1972)
+          set the pace by how big each slot was.</p>
+        </div>
+        ${foot}`;
+
+      POSTS.f3 = () => `
+        ${head("why it works", 3, N)}
+        <h2>it's two study tricks <span class="x-acc">in one box</span></h2>
+        <div class="x-mid">
+          ${tiles([
+            ["🔁", "spacing", "cards you know come back less often. hard ones keep showing up."],
+            ["🧠", "recall", "you answer before you flip. that's the part that builds memory."],
+            ["⏱", "less wasted time", "you stop re-studying the stuff you already know."],
+          ]).replace('class="x-tiles"', 'class="x-tiles" style="margin-top:0"')}
+          ${TALL ? `<p class="x-p" style="margin-top:44px">same two ideas as the forgetting curve and the testing studies. leitner just made them physical.</p>` : ""}
+        </div>
+        ${foot}`;
+
+      POSTS.f4 = () => `
+        ${head("then it went digital", 4, N)}
+        <h2>one idea, <span class="x-acc">140 years</span></h2>
+        <div class="x-tl">
+          ${[
+            ["1885", "ebbinghaus", "measures how fast we forget"],
+            ["1972", "leitner", "schedules flashcards with a box"],
+            ["1987", "supermemo", "software works out the schedule"],
+            ["2006", "anki", "free, and still a med-school staple"],
+          ].map(([yr, a, b]) => `<div class="x-ev"><b>${yr}</b><div><strong>${a}</strong>${b}</div></div>`).join("")}
+          <div class="x-ev now"><b>now</b><div><strong><img src="${ICO}">paly</strong>makes the reviews from your own slides, and sends them to you</div></div>
+        </div>
+        ${foot}`;
+
+      POSTS.f5 = () => `
+        ${head("the catch", 5, N)}
+        <h2>you still have to <span class="x-amb">make the cards</span>. and open the app.</h2>
+        <p class="x-p">turning one lecture into cards can take longer than the lecture did. that's the step everyone quits.</p>
+        <div class="x-mid">
+          ${tiles([
+            ["✍️", "writing the cards", "every slide, by hand, every week"],
+            ["📵", "opening the app", "nothing reminds you, so it doesn't happen"],
+          ]).replace('class="x-tiles"', 'class="x-tiles" style="margin-top:0"')}
+        </div>
+        ${foot}`;
+
+      POSTS.f6 = () => `
+        ${head("so paly skips the catch", 6, N, "#fbc54f")}
+        <h2>upload the slides. <span class="x-acc">the reviews write themselves.</span></h2>
+        <p class="x-p">takeaways and recall prompts from your own lecture, spread across the week.</p>
+        ${phone("classDetail", `<div class="x-note" style="right:${TALL ? 0 : -10}px;top:-30px;transform:rotate(4deg)">42 slides → a week of reviews</div>`, 2)}`;
+
+      POSTS.f7 = () => `
+        ${head("paly pro", 7, N, "#fbc54f")}
+        <h2>flashcards for every lecture, and the box <span class="x-acc">texts you</span></h2>
+        <p class="x-p">reply to any review with a question and it answers from your slides.</p>
+        ${phone("imessage", "", -2)}`;
+
+      cta("f8", "a leitner box that makes its own cards",
+        ["upload your lecture slides", "get reviews on a schedule", "quiz yourself before class"],
+        "free to download · iPhone · texting and flashcards are part of Pro");
+
+      /* ---------------- carousel G — how paly works ---------------- */
+
+      function flow() {
+        return `<div class="x-flow">
+          <div class="x-doc"><div class="x-pdf">PDF</div><div><b>Module 9 — Systems in practice</b><span>42 slides</span></div></div>
+          <div class="x-down">↓</div>
+          <div class="x-minis">
+            ${[["tk", "takeaway"], ["rc", "recall"], ["tk", "takeaway"]]
+              .map(([c, l]) => `<div class="x-mini"><em class="${c}">${l}</em><i></i><i></i><i class="s"></i></div>`)
+              .join("")}
+          </div>
+          <div class="x-down">↓</div>
+          ${banner("📚 Applied Systems Design · Key takeaway, day 1<br>• Design the constraint first — the solution follows from it.")}
+        </div>`;
+      }
+
+      const step = (n, kick, title, text, whyText, screen, note, tilt) => () => `
+        ${head(kick, n, N, "#fbc54f")}
+        <h2>${title}</h2>
+        <p class="x-p">${text}</p>
+        ${whyText ? why(whyText) : ""}
+        ${phone(screen, note, tilt)}`;
+
+      POSTS.g1 = () => `
+        ${head("how paly works", 1, N)}
+        <h1>what happens to a lecture after you <span class="x-acc">upload it</span></h1>
+        <p class="x-p">six steps. you only do the first one.</p>
+        ${flow()}
+        ${foot}${swipe}`;
+
+      POSTS.g2 = step(2, "step 1", "drop in the slides",
+        "a PDF, a slide deck, or a typed note. that's the only step that's yours.",
+        "", "classDetail", "", 2);
+      POSTS.g3 = step(3, "step 2", `it's cut into <span class="x-acc">small pieces</span>`,
+        "key takeaways and recall prompts, a couple of minutes each.",
+        "a two-minute task is easy to start. a 42-slide deck isn't.", "chunks", "", -2);
+      POSTS.g4 = step(4, "step 3", `one piece a day, <span class="x-acc">before class</span>`,
+        "spread across the days after the lecture, while it's still fresh.",
+        "forgetting is fastest in the first day or two, so that's when the reviews land.", "study", "", 2);
+      POSTS.g5 = step(5, "step 4 · pro", `they <span class="x-acc">text you</span>`,
+        "on free they arrive as notifications. reply to a text with a question and it answers from your slides.",
+        "", "imessage", "", -2);
+      POSTS.g6 = step(6, "step 5", `a <span class="x-acc">5-question quiz</span> before class`,
+        "pass 4 of 5 to unlock the next piece.",
+        "testing yourself beats re-reading: 61% vs 40% remembered a week later (Roediger &amp; Karpicke, 2006).",
+        "quiz", "", 2);
+      POSTS.g7 = step(7, "step 6", `every morning, you know <span class="x-acc">what's due</span>`,
+        "today's classes, reviews and progress on one screen.",
+        "", "today", "", -2);
+
+      cta("g8", "your lectures, in daily pieces",
+        ["upload your lecture slides", "get small reviews, spaced out", "quiz yourself before class"]);
 
       /* ---------------- render ---------------- */
       const key = params.get("post") || "d1";
@@ -386,7 +807,7 @@
       for (const [k, v] of Object.entries(vars)) x.style.setProperty("--" + k, v);
       const devW = parseFloat(vars["dev-w"]), bez = parseFloat(vars.bezel);
       x.style.setProperty("--s", ((devW - 2 * bez) / 430).toFixed(5));
-      if (CLS[key]) x.className = "x " + CLS[key];
+      x.className = "x " + SIZE + (CLS[key] ? " " + CLS[key] : "");
       x.innerHTML = POSTS[key]() + '<div class="x-grain"></div>';
     </script>
   </body>

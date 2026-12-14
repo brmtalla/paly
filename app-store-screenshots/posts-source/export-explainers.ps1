@@ -1,16 +1,19 @@
 # Renders the explainer carousels (explainers.html).
 #
-#   powershell -ExecutionPolicy Bypass -File app-store-screenshots/posts-source/export-explainers.ps1 [-Only d]
+#   powershell -ExecutionPolicy Bypass -File app-store-screenshots/posts-source/export-explainers.ps1 [-Only d] [-Slides e1,f6]
 #
 # Each slide renders twice: feed (1080x1350, IG/FB) and tall (1080x1920, TikTok).
 # Output: app-store-screenshots/posts/explainer-<set>-<n>-<size>.png
 
-param([string]$Only = '')
+param([string]$Only = '', [string]$Slides = '')
 
 $ErrorActionPreference = 'Stop'
 
 $sets = [ordered]@{
   'd' = @{ Name = 'forgetting-curve'; Count = 8 }
+  'e' = @{ Name = 'rereading'; Count = 8 }
+  'f' = @{ Name = 'leitner-box'; Count = 8 }
+  'g' = @{ Name = 'how-it-works'; Count = 8 }
 }
 
 $sourceDir = $PSScriptRoot
@@ -30,6 +33,7 @@ foreach ($k in $sets.Keys) {
   if ($Only -and $k -ne $Only) { continue }
   $set = $sets[$k]
   for ($i = 1; $i -le $set.Count; $i++) {
+    if ($Slides -and -not (($Slides -split ',') -contains "$k$i")) { continue }
     foreach ($size in 'feed', 'tall') {
       $w = $sizes[$size][0]; $h = $sizes[$size][1]
       $name = "explainer-$k-$($set.Name)-$i-$size"
