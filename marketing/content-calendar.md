@@ -187,13 +187,14 @@ Nothing here has been published yet.
 | Date | TikTok | Instagram | Facebook Page |
 | ---- | ------ | --------- | ------------- |
 | Sun 14 Dec | — | carousel B (deadline) | carousel B (deadline) |
-| Mon 15 Dec | carousel B (deadline) | carousel C (habits) | carousel C (habits) |
-| Tue 16 Dec | `vertical-no-deadline` | carousel A (lecture) | carousel A (lecture) |
-| Wed 17 Dec | carousel C (habits) | `quote-notes-text-me` | `quote-notes-text-me` |
-| Thu 18 Dec | `vertical-notes-text-me` | `quote-night-before` | `quote-night-before` |
-| Fri 19 Dec | carousel A (lecture) | `quote-tuesday` | `quote-tuesday` |
-| Sat 20 Dec | `vertical-47-slides` | — | — |
+| Mon 15 Dec | carousel B (deadline) ♫ *snowfall* (Øneheart & reidenshi) | carousel C (habits) | carousel C (habits) |
+| Tue 16 Dec | `vertical-no-deadline` ♫ *Experience* (Ludovico Einaudi) | carousel A (lecture) | carousel A (lecture) |
+| Wed 17 Dec | carousel C (habits) ♫ *Aesthetic* (Tollan Kim) | `quote-notes-text-me` | `quote-notes-text-me` |
+| Thu 18 Dec | `vertical-notes-text-me` ♫ *Sunroof* (Nicky Youre & hey daisy) | `quote-night-before` | `quote-night-before` |
+| Fri 19 Dec | carousel A (lecture) ♫ *Monkeys Spinning Monkeys* (Kevin MacLeod) | `quote-tuesday` | `quote-tuesday` |
+| Sat 20 Dec | `vertical-47-slides` ♫ *Espresso* (Sabrina Carpenter) | — | — |
 | Mon 21 Dec | `quote-tuesday` ♫ *So Fresh, So Clean* (Outkast) | — | — |
+| Tue 22 Dec | `quote-night-before` ♫ *Oh No* (Kreepa) | — | — |
 
 Captions come from the bank above. Instagram and Facebook run the same post
 the same day. TikTok posts carry `#studytok #collegelife #studytips
@@ -202,10 +203,14 @@ goes in the title field, which is what shows on the FYP card. Instagram
 posts end "free on iPhone, link in bio" plus `#studytips #studygram
 #collegelife #examprep`.
 
-**Sounds.** Only 21 Dec has one. The six TikToks for 15–20 Dec went out on
-silent Original sound, and TikTok refuses edits to scheduled posts
-("Scheduled posts cannot be edited"). Adding a sound to those means
-re-uploading each one with a sound and deleting the silent original.
+**Sounds.** Every TikTok has one. The first 15–20 Dec uploads went out
+silent, and TikTok refuses edits to scheduled posts ("Scheduled posts cannot
+be edited"), so each was re-uploaded with a sound and the silent original
+deleted (restorable for 30 days under Activity center → Recently deleted).
+Pick the sound at upload; it can't be added later.
+
+**Unused on TikTok:** `quote-notes-text-me` (title idea: "no because why is
+my study app in here"). It's the natural 23 Dec post.
 
 ---
 
