@@ -168,13 +168,15 @@ each. Avatar and bio are set on both; verified live.
 
 Still open:
 
-- **Instagram display name.** Instagram no longer exposes Name on the web
-  Edit profile screen — it and the bio links are mobile-app only. Set it to
-  `Paly · study by text` in the app.
+- ~~Instagram display name.~~ **Set to `Paly · study by text`.** Instagram
+  no longer exposes Name on the web Edit profile screen — it and the bio
+  links are mobile-app only, so this one was done from the phone. Facebook
+  reads the name back correctly over the account link, which is how it was
+  confirmed.
 - ~~Professional account.~~ **Instagram is a Business profile.** Category
   Education, label hidden, so the profile keeps the student-made register
   rather than reading as a company. No contact email, phone or address is
-  published, and it is not connected to a Facebook Page.
+  published.
 - **TikTok stays a personal account** — deliberately, see below. Its
   analytics are reachable anyway through Business Suite on the web.
 
@@ -223,10 +225,17 @@ mainstream catalogue is licensed for personal, non-commercial use:
   can create Pages, after which `facebook.com/pages/create` loaded the
   plain form with no portfolio and no business-level terms attached.
 
-  **Not linked to Instagram.** Linking the two lets Meta cross-post
-  natively, which is the only thing that makes the Page worth anything —
-  see the Facebook note in `content-calendar.md` for why organic Page
-  reach earns close to nothing on its own.
+  **Linked to Instagram `@palystudy`.** Page Settings → Linked accounts →
+  Instagram → Connect account; the signed-in session carried it through
+  with no separate login. This is the only thing that makes the Page worth
+  anything — see the Facebook note in `content-calendar.md` for why
+  organic Page reach earns close to nothing on its own.
+
+  The link does not cross-post by itself. Sharing to Facebook is a toggle
+  in the Instagram composer, per post, in the phone app — turn it on when
+  publishing a Reel and the Page fills itself. Instagram DMs also now
+  appear in the Page inbox, which is on by default and worth leaving on:
+  it is one place to watch rather than two.
 
 ## Before any of this goes live
 
