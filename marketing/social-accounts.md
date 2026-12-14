@@ -252,16 +252,17 @@ mainstream catalogue is licensed for personal, non-commercial use:
 
 ## Queue, 14 December 2026
 
-Twenty posts are scheduled and none are published, one a day per surface
-at 5:00 PM Eastern:
+Thirty posts are scheduled and none are published, one a day per
+surface at 5:00 PM Eastern:
 
-- TikTok: 15–22 Dec (8 posts), each with a sound
-- Instagram: 14–19 Dec (6 posts), via Meta Business Suite
-- Facebook Page: 14–19 Dec (6 posts)
+- TikTok: 15–24 Dec (10 posts), each with a sound
+- Instagram: 14–23 Dec (10 posts), via Meta Business Suite
+- Facebook Page: 14–23 Dec (10 posts)
 
 The full mapping, captions, sounds, and the per-platform scheduling notes
 are in [`content-calendar.md`](content-calendar.md).
 
 Open items:
 
-- **Top-ups.** Meta runs out after 19 Dec and TikTok after 22 Dec.
+- **Top-ups.** Meta runs out after 23 Dec and TikTok after 24 Dec.
+- **Reels.** Screen-record the app in the Pixel 10 emulator. Deferred.

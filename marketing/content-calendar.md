@@ -60,6 +60,21 @@ powershell -ExecutionPolicy Bypass -File app-store-screenshots/posts-source/expo
 | `carousel-c-habits-1..5` | 1080×1350 | IG/FB carousel — value first, light theme. The one people save |
 | `quote-tuesday`, `quote-night-before`, `quote-notes-text-me` | 1080×1350 | Single posts, Story reposts, Reddit/X images |
 | `vertical-notes-text-me`, `vertical-47-slides`, `vertical-no-deadline` | 1080×1920 | TikTok photo posts, Stories, Reel covers |
+| `explainer-d-forgetting-curve-1..8` | feed + tall | Ebbinghaus 1885, spacing, then the app |
+| `explainer-e-rereading-1..8` | feed + tall | Roediger & Karpicke 2006: re-reading vs recall |
+| `explainer-f-leitner-box-1..8` | feed + tall | the 1972 Leitner box, 1885 → now timeline |
+| `explainer-g-how-it-works-1..8` | feed + tall | six steps from upload to quiz, one app screen each |
+
+The explainers come from `posts-source/explainers.html` and
+`export-explainers.ps1` (`-Only e` for one set, `-Slides e1,f6` for single
+slides). Each has a fact or study as the hook, a chart or diagram, real app
+screens, and a closing card. Feed is 1080×1350 (IG/FB), tall is 1080×1920
+(TikTok). This is the format to keep making: every carousel should teach
+something and show the app.
+
+Headless Edge sometimes paints a dark navy band or box over the bottom of a
+slide. Check the bottom rows of every PNG before uploading and re-render any
+that have it.
 
 **Video is not in here.** The reels have to be filmed — scripts below. They
 are all screen recordings or a phone on a desk; none need editing beyond
@@ -186,15 +201,21 @@ Nothing here has been published yet.
 
 | Date | TikTok | Instagram | Facebook Page |
 | ---- | ------ | --------- | ------------- |
-| Sun 14 Dec | — | carousel B (deadline) | carousel B (deadline) |
-| Mon 15 Dec | carousel B (deadline) ♫ *snowfall* (Øneheart & reidenshi) | carousel C (habits) | carousel C (habits) |
-| Tue 16 Dec | `vertical-no-deadline` ♫ *Experience* (Ludovico Einaudi) | carousel A (lecture) | carousel A (lecture) |
-| Wed 17 Dec | carousel C (habits) ♫ *Aesthetic* (Tollan Kim) | `quote-notes-text-me` | `quote-notes-text-me` |
-| Thu 18 Dec | `vertical-notes-text-me` ♫ *Sunroof* (Nicky Youre & hey daisy) | `quote-night-before` | `quote-night-before` |
-| Fri 19 Dec | carousel A (lecture) ♫ *Monkeys Spinning Monkeys* (Kevin MacLeod) | `quote-tuesday` | `quote-tuesday` |
-| Sat 20 Dec | `vertical-47-slides` ♫ *Espresso* (Sabrina Carpenter) | — | — |
-| Mon 21 Dec | `quote-tuesday` ♫ *So Fresh, So Clean* (Outkast) | — | — |
-| Tue 22 Dec | `quote-night-before` ♫ *Oh No* (Kreepa) | — | — |
+| Mon 14 Dec | — | carousel B (deadline) | carousel B (deadline) |
+| Tue 15 Dec | carousel B (deadline) ♫ *snowfall* (Øneheart & reidenshi) | carousel C (habits) | carousel C (habits) |
+| Wed 16 Dec | explainer D (forgetting curve) ♫ *Gymnopédie No.1* (Erik Satie) | carousel A (lecture) | carousel A (lecture) |
+| Thu 17 Dec | carousel C (habits) ♫ *Aesthetic* (Tollan Kim) | `quote-notes-text-me` | `quote-notes-text-me` |
+| Fri 18 Dec | `vertical-notes-text-me` ♫ *Sunroof* (Nicky Youre & hey daisy) | `quote-night-before` | `quote-night-before` |
+| Sat 19 Dec | carousel A (lecture) ♫ *Monkeys Spinning Monkeys* (Kevin MacLeod) | `quote-tuesday` | `quote-tuesday` |
+| Sun 20 Dec | explainer E (re-reading) ♫ *Good Luck, Babe!* (Chappell Roan) | explainer D (forgetting curve) | explainer D (forgetting curve) |
+| Mon 21 Dec | `quote-tuesday` ♫ *So Fresh, So Clean* (Outkast) | explainer E (re-reading) | explainer E (re-reading) |
+| Tue 22 Dec | `quote-night-before` ♫ *Oh No* (Kreepa) | explainer F (Leitner box) | explainer F (Leitner box) |
+| Wed 23 Dec | explainer F (Leitner box) ♫ *Snowman* (Sia) | explainer G (how it works) | explainer G (how it works) |
+| Thu 24 Dec | explainer G (how it works) ♫ *Lovely Day* (Bill Withers) | — | — |
+
+On 14 Dec the two single-image TikToks that repeated the day before's hook
+(`vertical-no-deadline` on 16 Dec, `vertical-47-slides` on 20 Dec) were
+deleted and replaced with explainers.
 
 Captions come from the bank above. Instagram and Facebook run the same post
 the same day. TikTok posts carry `#studytok #collegelife #studytips
@@ -210,7 +231,11 @@ deleted (restorable for 30 days under Activity center → Recently deleted).
 Pick the sound at upload; it can't be added later.
 
 **Unused on TikTok:** `quote-notes-text-me` (title idea: "no because why is
-my study app in here"). It's the natural 23 Dec post.
+my study app in here").
+
+**Uploading.** Convert the PNGs to JPEG first
+(`ffmpeg -i in.png -q:v 2 out.jpg`). Eight explainer PNGs come to ~15 MB
+and the browser upload tool caps a call at 10 MB; as JPEGs they're ~2 MB.
 
 ---
 
