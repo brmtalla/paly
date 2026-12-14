@@ -32,7 +32,7 @@ So the schedule is daily on the first two and almost nothing on the third:
 | Instagram feed   | 2–3 a week                                    |
 | Borrowed audience| 20–30 min daily — comments, Reddit, group chats |
 | Instagram Story  | **not yet.** Set up Highlights once, then leave it until a few hundred followers |
-| Facebook Page    | mirror the feed automatically; expect nothing  |
+| Facebook Page    | daily, because it's free to queue — but expect nothing |
 
 Stories become worth doing later — they are a retention surface, not a
 discovery one. The one thing to do now is three or four **Highlights**
@@ -166,12 +166,79 @@ file rather than downloading from TikTok — the watermark throttles reach.
 Feed carousels 2–3 a week. First slide has to work as a thumbnail with no
 context.
 
-**Facebook.** Link the Page to Instagram so Meta cross-posts natively, then
-ignore it. Organic Page reach is in the low single-digit percentages even
-with an established following, so this is a placeholder that costs one
-afternoon and should not appear on any schedule. Parents of students are a
-genuine audience for this product, but reaching them on Facebook means
-paying, which is for later.
+**Facebook.** The Page is linked to Instagram, but that does **not** make
+scheduled posts cross-post — see the capability table below. Organic Page
+reach is in the low single-digit percentages even with an established
+following, so nothing here is expected to do anything. It earns its slot
+only because queuing a post costs a minute and the art already exists.
+Parents of students are a genuine audience for this product, but reaching
+them on Facebook means paying, which is for later.
 
 **Reddit.** Covered in `growth-ideas.md`. Quote cards and thread screenshots
 work there as images, but only inside a comment that was useful first.
+
+---
+
+## What's queued right now
+
+Scheduled 14 Dec 2026, all at **5:00 PM Eastern**, one a day on both
+surfaces. Nothing here has been published yet.
+
+| Date | TikTok | Facebook Page |
+| ---- | ------ | ------------- |
+| Sun 14 Dec | — | carousel B (deadline) |
+| Mon 15 Dec | carousel B (deadline) | carousel C (habits) |
+| Tue 16 Dec | `vertical-no-deadline` | carousel A (lecture) |
+| Wed 17 Dec | carousel C (habits) | `quote-notes-text-me` |
+| Thu 18 Dec | `vertical-notes-text-me` | `quote-night-before` |
+| Fri 19 Dec | carousel A (lecture) | `quote-tuesday` |
+| Sat 20 Dec | `vertical-47-slides` | — |
+
+Captions come from the bank above, one per post, no repeats across a
+surface. TikTok posts carry `#studytok #collegelife #studytips #examprep`
+and a plain-language "it's called Paly, free on the App Store" — the hook
+lives in the title field, which is what actually shows on the FYP card.
+
+**Nothing has a sound.** TikTok defaulted every one to Original sound
+(silence). Trending audio is the single cheapest reach multiplier on that
+platform and it has to be picked by hand, in the app, close to the day —
+open each scheduled post and add one before it fires.
+
+---
+
+## What can and can't be scheduled from a desktop browser
+
+Worked out the hard way on 14 Dec 2026. This is the part that decides the
+workflow, so it is written down rather than rediscovered.
+
+| Surface | Upload | Schedule | Horizon |
+| ------- | ------ | -------- | ------- |
+| TikTok Studio → **Photos** tab | yes | yes | 10 days |
+| Facebook Page composer | yes | yes | ~29 days |
+| Meta Business Suite | **no** | yes | — |
+| Instagram web | yes | **no** | — |
+
+**TikTok Studio has a Photos tab** next to Videos, and it takes carousels
+up to 35 images. The Videos tab's file input only accepts video, which is
+easy to mistake for "TikTok photo posts are phone-only". They are not.
+Scheduling needs a one-time consent ("allow your video to be saved for
+scheduled posting"); after that the Schedule radio sits under Settings.
+Max 10 days ahead, so the queue has to be topped up weekly.
+
+**Meta Business Suite can target Facebook and Instagram in one scheduled
+post** — which is the right tool in principle — but its "Add photo/video"
+button opens a native OS file dialog through the File System Access API
+rather than an `<input type=file>`. There is no DOM input to attach a file
+to, so it cannot be driven from here. Useful by hand, useless to automate.
+
+**A scheduled Facebook post never reaches Instagram.** The Page composer
+has a "Share to Instagram" toggle and it will happily turn on — but the
+moment a schedule is set, it greys out to Off. Confirmed on every post.
+Instagram cross-posting only works on *publish now*.
+
+**Instagram web has no scheduler at all.** Advanced settings contains
+exactly two options (hide like counts, turn off commenting). The upload
+and 4:5 crop flow works fine, but the only button at the end is Share.
+
+So Instagram is the gap: it can only be posted to immediately, by hand or
+from the phone. Everything else runs off a queue.

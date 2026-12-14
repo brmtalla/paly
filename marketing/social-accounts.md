@@ -231,11 +231,13 @@ mainstream catalogue is licensed for personal, non-commercial use:
   anything — see the Facebook note in `content-calendar.md` for why
   organic Page reach earns close to nothing on its own.
 
-  The link does not cross-post by itself. Sharing to Facebook is a toggle
-  in the Instagram composer, per post, in the phone app — turn it on when
-  publishing a Reel and the Page fills itself. Instagram DMs also now
-  appear in the Page inbox, which is on by default and worth leaving on:
-  it is one place to watch rather than two.
+  The link does not cross-post by itself, and it never cross-posts a
+  *scheduled* post: the Page composer's "Share to Instagram" toggle greys
+  out to Off the moment a schedule is set. Going the other way works —
+  sharing to Facebook is a per-post toggle in the Instagram composer in
+  the phone app, so publishing a Reel there fills the Page. Instagram DMs
+  also now appear in the Page inbox, which is on by default and worth
+  leaving on: it is one place to watch rather than two.
 
 ## Before any of this goes live
 
@@ -247,3 +249,19 @@ mainstream catalogue is licensed for personal, non-commercial use:
    users, 9 created a class and 2 ever uploaded material. Until 1.1 is out,
    new installs hit the same dead end. This is the one that still costs more
    reach than any posting schedule can make back.
+
+## Queue, 14 December 2026
+
+Twelve posts are scheduled and none are published — six on TikTok (15–20
+Dec) and six on the Facebook Page (14–19 Dec), one a day each at 5:00 PM
+Eastern. The full mapping, the captions, and what each platform's web
+scheduler can and cannot do are in
+[`content-calendar.md`](content-calendar.md).
+
+Two things need a human:
+
+- **Sounds.** Every TikTok post defaulted to silent Original sound. Add a
+  trending one by hand before each fires.
+- **Instagram.** There is no web scheduler, so nothing is queued there.
+  Posting to Instagram has to be done live, from the phone or the web
+  composer, on the day.
