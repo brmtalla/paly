@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<!--
+  Explainer carousels: teach one real thing, then show the app doing it.
+  Second generation of the social art, after the text-only carousels in
+  index.html read as "what does this app even do?".
+
+  ?post=<key>&size=feed|tall
+    feed  1080 x 1350  Instagram / Facebook carousels
+    tall  1080 x 1920  TikTok photo carousels (fills the screen)
+
+  App screens are the same HTML rebuilds the App Store shots use
+  (../v2-source/screens.js), so they match the real app's layout and
+  colours. Sample class data in them is fictional.
+
+  Class names here are x- prefixed: app-ui.css owns .card, .pill,
+  .label, .row, .bar and friends.
+
+  Feature honesty: texting, ask-back Q&A and AI flashcards are Paly Pro
+  (src/components/ProPaywall.tsx). Slides that show them say so, and the
+  CTA says "free to download", not "free".
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../v2-source/fonts/inter.css" />
+    <link rel="stylesheet" href="../v2-source/app-ui.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { overflow: hidden; background: #0e1a4e; }
+      body { -webkit-font-smoothing: antialiased; }
+
+      .x {
+        position: relative;
+        overflow: hidden;
+        font-family: Inter, -apple-system, system-ui, sans-serif;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        padding: var(--pad-top) 84px 0;
+        background:
+          radial-gradient(85% 55% at 14% 8%, rgba(82,154,238,.40), transparent 62%),
+          radial-gradient(80% 55% at 90% 92%, rgba(49,179,178,.24), transparent 64%),
+          linear-gradient(160deg, #0e1a4e 0%, #1b3277 50%, #2550af 100%);
+      }
+      .x.light { background: #f3f5fb; color: #0b1233; }
+      .x.center { justify-content: center; padding-bottom: 120px; }
+
+      .x-grain {
+        position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+      }
+
+      .x-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 34px; }
+      .x-kick {
+        font-size: 28px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+        color: var(--kick, #6ee7d7);
+      }
+      .x-count { font-size: 26px; font-weight: 700; letter-spacing: .12em; color: rgba(233,240,255,.4); }
+
+      .x h1 {
+        font-size: var(--h1, 96px); font-weight: 800; letter-spacing: -.042em; line-height: 1.03;
+      }
+      .x h2 {
+        font-size: var(--h2, 72px); font-weight: 800; letter-spacing: -.038em; line-height: 1.05;
+      }
+      .x-p {
+        margin-top: 26px;
+        font-size: var(--p, 40px); font-weight: 450; letter-spacing: -.016em; line-height: 1.34;
+        color: rgba(233,240,255,.8);
+      }
+      .x-acc { color: #6ee7d7; }
+      .x-amb { color: #fbc54f; }
+
+      .x-src {
+        margin-top: 22px; font-size: 24px; line-height: 1.4; font-weight: 500;
+        color: rgba(233,240,255,.46);
+      }
+
+      .x-swipe {
+        position: absolute; right: 84px; bottom: 70px;
+        font-size: 30px; font-weight: 700; color: rgba(233,240,255,.62);
+        display: flex; align-items: center; gap: 12px;
+      }
+
+      /* ---------- charts ---------- */
+      .x-chart { margin-top: 40px; flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 140px; }
+      .x-chart svg { width: 100%; height: auto; overflow: visible; }
+
+      /* ---------- three fact tiles ---------- */
+      .x-tiles { margin-top: 48px; display: flex; flex-direction: column; gap: 22px; }
+      .x-tile {
+        display: flex; gap: 30px; align-items: center;
+        background: rgba(255,255,255,.08);
+        border: 1.5px solid rgba(255,255,255,.12);
+        border-radius: 34px; padding: 30px 36px;
+      }
+      .x-tile b {
+        flex: none; width: 92px; height: 92px; border-radius: 26px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 44px; background: rgba(110,231,215,.16);
+      }
+      .x-tile div { font-size: 34px; line-height: 1.3; font-weight: 500; letter-spacing: -.012em; color: rgba(233,240,255,.9); }
+      .x-tile div strong { display: block; color: #fff; font-weight: 750; font-size: 38px; margin-bottom: 4px; }
+
+      /* ---------- week strip: cram vs spaced ---------- */
+      .x-week { margin-top: 56px; }
+      .x-week-t { font-size: 26px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(233,240,255,.5); margin-bottom: 22px; }
+      .x-wrow { display: grid; grid-template-columns: 150px repeat(7, 1fr); gap: 10px; align-items: center; margin-bottom: 12px; }
+      .x-wrow > span { font-size: 30px; font-weight: 750; }
+      .x-day { height: 96px; border-radius: 20px; background: rgba(255,255,255,.06); border: 1.5px dashed rgba(255,255,255,.14);
+               display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 750; }
+      .x-day.on { background: #6ee7d7; color: #072b2a; border: none; }
+      .x-day.cram { background: #8a93ad; color: #10183a; border: none; }
+      .x-day.exam { background: #fbc54f; color: #1a1300; border: none; }
+      .x-dlbl { display: grid; grid-template-columns: 150px repeat(7, 1fr); gap: 10px; font-size: 22px; font-weight: 650; color: rgba(233,240,255,.45); text-align: center; }
+      .x-week p { margin-top: 26px; font-size: 32px; line-height: 1.35; font-weight: 500; color: rgba(233,240,255,.82); }
+
+      /* ---------- phone ---------- */
+      .x-stage { position: relative; flex: 1; margin-top: var(--stage-gap, 44px); }
+      .x-device {
+        position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+        width: var(--dev-w); padding: var(--bezel);
+        border-radius: calc(var(--dev-w) * .118);
+        background: linear-gradient(145deg, #7b8496, #1a1d26 26%, #434a5c 58%, #0d0f15);
+        box-shadow: 0 50px 110px rgba(2,6,28,.55), 0 12px 34px rgba(2,6,28,.38), inset 0 0 0 3px rgba(255,255,255,.1);
+      }
+      .x-screen {
+        position: relative; overflow: hidden;
+        width: calc(var(--dev-w) - 2 * var(--bezel));
+        height: calc((var(--dev-w) - 2 * var(--bezel)) * 2.1674);
+        border-radius: calc(var(--dev-w) * .104);
+        background: #3730a3;
+      }
+      .x-screen .phone { transform-origin: top left; transform: scale(var(--s)); }
+
+      /* callout stuck to the phone */
+      .x-note {
+        position: absolute; z-index: 3;
+        background: #fbc54f; color: #1a1300;
+        font-size: 30px; font-weight: 750; letter-spacing: -.01em;
+        padding: 18px 28px; border-radius: 999px;
+        box-shadow: 0 18px 40px rgba(2,6,28,.4);
+        white-space: nowrap;
+      }
+
+      /* ---------- footer lockup ---------- */
+      .x-foot {
+        position: absolute; left: 84px; bottom: 66px;
+        display: flex; align-items: center; gap: 22px;
+        font-size: 30px; font-weight: 600; color: rgba(233,240,255,.6);
+      }
+      .x-foot img { width: 58px; height: 58px; border-radius: 22.37%; }
+
+      /* ---------- cta ---------- */
+      .x-cta { text-align: center; align-items: center; }
+      .x-cta img.ico { width: 220px; height: 220px; border-radius: 22.37%; margin: 0 auto 44px; box-shadow: 0 30px 70px rgba(4,10,36,.5); }
+      .x-cta h1 { font-size: 104px; }
+      .x-cta .x-p { margin-top: 22px; }
+      .x-list { margin: 46px auto 0; display: inline-flex; flex-direction: column; gap: 16px; text-align: left; }
+      .x-list div { font-size: 34px; font-weight: 550; color: rgba(233,240,255,.88); display: flex; gap: 18px; align-items: center; }
+      .x-list i { font-style: normal; color: #6ee7d7; font-weight: 800; }
+      .x-btn {
+        margin: 54px auto 0; display: inline-block;
+        background: #fff; color: #10194a;
+        font-size: 40px; font-weight: 750;
+        padding: 28px 52px; border-radius: 999px;
+      }
+      .x-fine { margin-top: 26px; font-size: 26px; color: rgba(233,240,255,.5); font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <div class="x" id="x"></div>
+
+    <script src="../v2-source/screens.js"></script>
+    <script>
+      const ICO = "../../assets/icon.png";
+      const params = new URLSearchParams(location.search);
+      const SIZE = params.get("size") === "tall" ? "tall" : "feed";
+      const TALL = SIZE === "tall";
+      const [W, H] = TALL ? [1080, 1920] : [1080, 1350];
+
+      const foot = `<div class="x-foot"><img src="${ICO}"><span>paly · study app for iPhone</span></div>`;
+      const swipe = `<div class="x-swipe">swipe <span style="font-size:38px">→</span></div>`;
+      const head = (kick, n, of, color) =>
+        `<div class="x-top"><div class="x-kick" style="--kick:${color || "#6ee7d7"}">${kick}</div>` +
+        `<div class="x-count">${n} / ${of}</div></div>`;
+
+      /* phone with a screen from screens.js, bleeding off the bottom */
+      function phone(screen, note) {
+        return `<div class="x-stage">
+          <div class="x-device"><div class="x-screen">${SCREENS[screen]()}</div></div>
+          ${note || ""}
+        </div>`;
+      }
+
+      /* ---------------- charts ---------------- */
+
+      // Ebbinghaus (1885), savings by retention interval.
+      const EBB = [
+        ["0", 100], ["20 min", 58], ["1 hr", 44], ["9 hr", 36],
+        ["1 day", 34], ["2 days", 28], ["6 days", 25], ["31 days", 21],
+      ];
+
+      function smooth(pts) {
+        // Catmull-Rom → cubic Bézier
+        let d = `M${pts[0][0]},${pts[0][1]}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+          const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+          const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+          d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+        }
+        return d;
+      }
+
+      function forgettingChart(ch = TALL ? 1000 : 560) {
+        const cw = 912, L = 70, B = 70, T = 50;
+        const x = (i) => L + (i * (cw - L - 30)) / (EBB.length - 1);
+        const y = (v) => T + (1 - v / 100) * (ch - T - B);
+        const pts = EBB.map(([, v], i) => [x(i), y(v)]);
+        const area = smooth(pts) + ` L${x(EBB.length - 1)},${y(0)} L${x(0)},${y(0)} Z`;
+        const grid = [0, 25, 50, 75, 100]
+          .map((v) => `<line x1="${L}" x2="${cw - 20}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
+            <text x="${L - 16}" y="${y(v) + 9}" text-anchor="end" font-size="24" fill="rgba(233,240,255,.45)" font-weight="600">${v}%</text>`)
+          .join("");
+        const dots = pts
+          .map(([px, py], i) => {
+            const [lbl, v] = EBB[i];
+            const big = i === 4;
+            return `<circle cx="${px}" cy="${py}" r="${big ? 14 : 9}" fill="${big ? "#fbc54f" : "#6ee7d7"}" stroke="#0e1a4e" stroke-width="4"/>
+              ${i > 0 ? `<text x="${px}" y="${py - 26}" text-anchor="middle" font-size="${big ? 34 : 26}" font-weight="800" fill="${big ? "#fbc54f" : "#fff"}">${v}%</text>` : ""}
+              <text x="${px}" y="${ch - B + 46}" text-anchor="middle" font-size="22" font-weight="600" fill="rgba(233,240,255,.55)">${lbl}</text>`;
+          })
+          .join("");
+        return `<svg viewBox="0 0 ${cw} ${ch}">
+          <defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6ee7d7" stop-opacity=".35"/><stop offset="1" stop-color="#6ee7d7" stop-opacity="0"/>
+          </linearGradient></defs>
+          ${grid}
+          <path d="${area}" fill="url(#fa)"/>
+          <path d="${smooth(pts)}" fill="none" stroke="#6ee7d7" stroke-width="7" stroke-linecap="round"/>
+          ${dots}
+        </svg>`;
+      }
+
+      function spacingChart() {
+        // Illustrative: memory strength grows after each review, so each decay is slower.
+        const cw = 912, ch = TALL ? 1000 : 560, L = 30, B = 110, T = 64;
+        const days = 14;
+        const x = (d) => L + (d * (cw - L - 30)) / days;
+        const y = (v) => T + (1 - v) * (ch - T - B);
+        const reviews = [0, 1, 3, 7];
+        const S = [1.1, 2.6, 6, 16];
+        const seg = [], none = [];
+        for (let d = 0; d <= days; d += 0.05) {
+          none.push([x(d), y(Math.exp(-d / S[0]) * 0.8 + 0.2 * Math.exp(-d / 30))]);
+          let k = 0;
+          for (let r = 0; r < reviews.length; r++) if (d >= reviews[r]) k = r;
+          const t = d - reviews[k];
+          seg.push([x(d), y(Math.exp(-t / S[k]) * 0.8 + 0.2 * Math.exp(-t / 30))]);
+        }
+        const line = (arr) => "M" + arr.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" L");
+        const marks = reviews
+          .slice(1)
+          .map((d, i) => `<line x1="${x(d)}" x2="${x(d)}" y1="${y(1) - 6}" y2="${y(0)}" stroke="rgba(251,197,79,.35)" stroke-width="2" stroke-dasharray="6 8"/>
+              <rect x="${x(d) - 50}" y="${y(1) - 62}" width="100" height="42" rx="21" fill="#fbc54f"/>
+              <text x="${x(d)}" y="${y(1) - 34}" text-anchor="middle" font-size="21" font-weight="800" fill="#1a1300">review ${i + 1}</text>`)
+          .join("");
+        const ticks =
+          [0, 1, 3, 7, 14]
+            .map((d) => `<text x="${x(d)}" y="${ch - B + 40}" text-anchor="middle" font-size="24" font-weight="700" fill="rgba(233,240,255,.6)">${d}</text>`)
+            .join("") +
+          `<text x="${(L + cw - 20) / 2}" y="${ch - B + 86}" text-anchor="middle" font-size="24" font-weight="600" fill="rgba(233,240,255,.45)">days after the lecture</text>`;
+        return `<svg viewBox="0 0 ${cw} ${ch}">
+          <line x1="${L}" x2="${cw - 20}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+          ${marks}
+          <path d="${line(none)}" fill="none" stroke="rgba(233,240,255,.38)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <path d="${line(seg)}" fill="none" stroke="#6ee7d7" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="${x(14)}" y="${y(0) - 18}" text-anchor="end" font-size="24" font-weight="700" fill="rgba(233,240,255,.6)">no review</text>
+          <text x="${x(14)}" y="${y(0.55)}" text-anchor="end" font-size="26" font-weight="800" fill="#6ee7d7">spaced reviews</text>
+          ${ticks}
+        </svg>`;
+      }
+
+      /* same hour of studying, two ways */
+      function week() {
+        const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+        const cram = [0, 0, 0, 0, 0, "60m", "exam"];
+        const spaced = ["15m", "15m", 0, "15m", 0, "15m", "exam"];
+        const row = (lbl, cells, cls) =>
+          `<div class="x-wrow"><span>${lbl}</span>${cells
+            .map((c) => `<div class="x-day ${c === "exam" ? "exam" : c ? cls : ""}">${c || ""}</div>`)
+            .join("")}</div>`;
+        return `<div class="x-week">
+          <div class="x-week-t">same hour, two ways</div>
+          ${row("cram", cram, "cram")}
+          ${row("spaced", spaced, "on")}
+          <div class="x-dlbl"><span></span>${days.map((d) => `<span>${d}</span>`).join("")}</div>
+          <p>same total time. the spaced week is the one you still remember after the exam.</p>
+        </div>`;
+      }
+
+      /* ---------------- carousel D — the forgetting curve ---------------- */
+      const N = 8;
+      const POSTS = {};
+
+      POSTS.d1 = () => `
+        ${head("study science · 1885", 1, N)}
+        <h1>a man memorised <span class="x-acc">2,300 nonsense syllables</span> just to measure how fast he'd forget them</h1>
+        <p class="x-p">what he found explains why the night before never works.</p>
+        <div class="x-chart" style="opacity:.55">${forgettingChart(TALL ? 760 : 400)}</div>
+        ${foot}${swipe}`;
+
+      POSTS.d2 = () => `
+        ${head("the forgetting curve", 2, N)}
+        <h2>by the next day, about <span class="x-amb">two&#8209;thirds</span> was gone</h2>
+        <div class="x-chart">${forgettingChart()}
+          <p class="x-src">Hermann Ebbinghaus, <i>Memory</i> (1885). Replicated by Murre &amp; Dros, 2015.
+          Measured as time saved relearning each list.</p>
+        </div>${foot}`;
+
+      POSTS.d3 = () => `
+        ${head("but your lectures aren't nonsense", 3, N)}
+        <h2>real material fades slower. <span class="x-acc">it still fades.</span></h2>
+        <p class="x-p">the shape of the curve holds up for real coursework. three things follow from it:</p>
+        <div class="x-tiles">
+          <div class="x-tile"><b>⏱</b><div><strong>the first day matters most</strong>that's where the curve drops hardest</div></div>
+          <div class="x-tile"><b>🔁</b><div><strong>each review slows the drop</strong>so the next gap can be longer</div></div>
+          <div class="x-tile"><b>🌙</b><div><strong>cramming skips the spacing</strong>one big session can't do what five small ones do</div></div>
+        </div>
+        ${TALL ? week() : ""}
+        ${foot}`;
+
+      POSTS.d4 = () => `
+        ${head("the fix", 4, N)}
+        <h2>review it again, <span class="x-acc">spaced out</span></h2>
+        <div class="x-chart">${spacingChart()}
+          <p class="x-src">illustration of the spacing effect, not real data. it's called spaced repetition, and
+          the hard part is remembering to do it.</p>
+        </div>${foot}`;
+
+      POSTS.d5 = () => `
+        ${head("so paly does the spacing", 5, N, "#fbc54f")}
+        <h2>upload a lecture once</h2>
+        <p class="x-p">it becomes takeaways, recall prompts and flashcards, spread over the days before your next class.</p>
+        ${phone("chunks", `<div class="x-note" style="right:${TALL ? 10 : 0}px;top:-26px;transform:rotate(3deg)">day 1 → day 4, done for you</div>`)}`;
+
+      POSTS.d6 = () => `
+        ${head("paly pro", 6, N, "#fbc54f")}
+        <h2>the reviews <span class="x-acc">text you</span></h2>
+        <p class="x-p">no app to remember to open. reply with a question and it answers from your own slides.</p>
+        ${phone("imessage")}`;
+
+      POSTS.d7 = () => `
+        ${head("before class", 7, N, "#fbc54f")}
+        <h2>a 5-question quiz shows what didn't stick</h2>
+        <p class="x-p">while there's still time to fix it, not the night before.</p>
+        ${phone("quiz")}`;
+
+      POSTS.d8 = () => `
+        <img class="ico" src="${ICO}">
+        <h1>Paly</h1>
+        <p class="x-p">spaced repetition that fits in your texts</p>
+        <div class="x-list">
+          <div><i>1</i>upload your lecture slides</div>
+          <div><i>2</i>get small reviews, spaced out</div>
+          <div><i>3</i>quiz yourself before class</div>
+        </div>
+        <br><div class="x-btn">search “Paly” on the App Store</div>
+        <p class="x-fine">free to download · iPhone · texting is part of Pro</p>`;
+
+      const CLS = { d8: "center x-cta" };
+
+      /* ---------------- render ---------------- */
+      const key = params.get("post") || "d1";
+      if (!POSTS[key]) throw new Error("unknown post: " + key);
+
+      const x = document.getElementById("x");
+      for (const el of [document.documentElement, document.body, x]) {
+        el.style.width = W + "px";
+        el.style.height = H + "px";
+      }
+      const vars = TALL
+        ? { "pad-top": "120px", h1: "104px", h2: "84px", p: "44px", "dev-w": "760px", bezel: "16px", "stage-gap": "64px" }
+        : { "pad-top": "88px", h1: "84px", h2: "70px", p: "38px", "dev-w": "580px", bezel: "13px", "stage-gap": "44px" };
+      for (const [k, v] of Object.entries(vars)) x.style.setProperty("--" + k, v);
+      const devW = parseFloat(vars["dev-w"]), bez = parseFloat(vars.bezel);
+      x.style.setProperty("--s", ((devW - 2 * bez) / 430).toFixed(5));
+      if (CLS[key]) x.className = "x " + CLS[key];
+      x.innerHTML = POSTS[key]() + '<div class="x-grain"></div>';
+    </script>
+  </body>
+</html>
