@@ -255,7 +255,8 @@ mainstream catalogue is licensed for personal, non-commercial use:
 Thirty posts are scheduled and none are published, one a day per
 surface at 5:00 PM Eastern:
 
-- TikTok: 15–24 Dec (10 posts), each with a sound
+- TikTok: 15–24 Dec (10 posts), each with a sound, 4:5 slides, and
+  clickable tags including `#fyp`
 - Instagram: 14–23 Dec (10 posts), via Meta Business Suite
 - Facebook Page: 14–23 Dec (10 posts)
 

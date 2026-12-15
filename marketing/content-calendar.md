@@ -59,7 +59,7 @@ powershell -ExecutionPolicy Bypass -File app-store-screenshots/posts-source/expo
 | `carousel-b-deadline-1..5` | 1080×1350 | IG/FB carousel — the insight. The one most likely to travel |
 | `carousel-c-habits-1..5` | 1080×1350 | IG/FB carousel — value first, light theme. The one people save |
 | `quote-tuesday`, `quote-night-before`, `quote-notes-text-me` | 1080×1350 | Single posts, Story reposts, Reddit/X images |
-| `vertical-notes-text-me`, `vertical-47-slides`, `vertical-no-deadline` | 1080×1920 | TikTok photo posts, Stories, Reel covers |
+| `vertical-notes-text-me`, `vertical-47-slides`, `vertical-no-deadline` | 1080×1920 | Stories and Reel covers only — not TikTok photo posts (see below) |
 | `explainer-d-forgetting-curve-1..8` | feed + tall | Ebbinghaus 1885, spacing, then the app |
 | `explainer-e-rereading-1..8` | feed + tall | Roediger & Karpicke 2006: re-reading vs recall |
 | `explainer-f-leitner-box-1..8` | feed + tall | the 1972 Leitner box, 1885 → now timeline |
@@ -68,9 +68,11 @@ powershell -ExecutionPolicy Bypass -File app-store-screenshots/posts-source/expo
 The explainers come from `posts-source/explainers.html` and
 `export-explainers.ps1` (`-Only e` for one set, `-Slides e1,f6` for single
 slides). Each has a fact or study as the hook, a chart or diagram, real app
-screens, and a closing card. Feed is 1080×1350 (IG/FB), tall is 1080×1920
-(TikTok). This is the format to keep making: every carousel should teach
-something and show the app.
+screens, and a closing card. Feed is 1080×1350 and goes on every platform,
+TikTok included. Tall (1080×1920) is for Stories only: on a TikTok photo
+post the caption, buttons and sound bar sit over the top and bottom of a
+9:16 slide and cover the text. This is the format to keep making: every
+carousel should teach something and show the app.
 
 Headless Edge sometimes paints a dark navy band or box over the bottom of a
 slide. Check the bottom rows of every PNG before uploading and re-render any
@@ -172,8 +174,8 @@ raw beats polished, and reply to every comment for the first month.
 
 ## Platform notes
 
-**TikTok.** Daily. Photo posts count — the three `vertical-*` files can go up
-as-is on a day you didn't film. Bio link only unlocks at 1k followers; until
+**TikTok.** Daily. Photo posts count — use the 4:5 feed files on a day you
+didn't film, never the `vertical-*` ones. Bio link only unlocks at 1k followers; until
 then pin a comment with the name and say it out loud.
 
 **Instagram.** Reels are a straight cross-post, but export from the original
@@ -205,7 +207,7 @@ Nothing here has been published yet.
 | Tue 15 Dec | carousel B (deadline) ♫ *snowfall* (Øneheart & reidenshi) | carousel C (habits) | carousel C (habits) |
 | Wed 16 Dec | explainer D (forgetting curve) ♫ *Gymnopédie No.1* (Erik Satie) | carousel A (lecture) | carousel A (lecture) |
 | Thu 17 Dec | carousel C (habits) ♫ *Aesthetic* (Tollan Kim) | `quote-notes-text-me` | `quote-notes-text-me` |
-| Fri 18 Dec | `vertical-notes-text-me` ♫ *Sunroof* (Nicky Youre & hey daisy) | `quote-night-before` | `quote-night-before` |
+| Fri 18 Dec | `quote-notes-text-me` ♫ *Sunroof* (Nicky Youre & hey daisy) | `quote-night-before` | `quote-night-before` |
 | Sat 19 Dec | carousel A (lecture) ♫ *Monkeys Spinning Monkeys* (Kevin MacLeod) | `quote-tuesday` | `quote-tuesday` |
 | Sun 20 Dec | explainer E (re-reading) ♫ *Good Luck, Babe!* (Chappell Roan) | explainer D (forgetting curve) | explainer D (forgetting curve) |
 | Mon 21 Dec | `quote-tuesday` ♫ *So Fresh, So Clean* (Outkast) | explainer E (re-reading) | explainer E (re-reading) |
@@ -215,14 +217,30 @@ Nothing here has been published yet.
 
 On 14 Dec the two single-image TikToks that repeated the day before's hook
 (`vertical-no-deadline` on 16 Dec, `vertical-47-slides` on 20 Dec) were
-deleted and replaced with explainers.
+deleted and replaced with explainers. Later the same day all ten TikToks
+were re-uploaded with 4:5 slides and clickable hashtags, and the earlier
+versions (9:16, plain-text tags) deleted.
 
 Captions come from the bank above. Instagram and Facebook run the same post
-the same day. TikTok posts carry `#studytok #collegelife #studytips
-#examprep` and a plain "it's called Paly, free on the App Store"; the hook
-goes in the title field, which is what shows on the FYP card. Instagram
-posts end "free on iPhone, link in bio" plus `#studytips #studygram
-#collegelife #examprep`.
+the same day, with the same caption. TikTok posts carry `#fyp #studytok
+#collegelife #studytips #examprep` (`#fyp` on every one, plus one topical
+tag such as `#finalsweek` or `#flashcards` where it fits) and a plain
+"it's called Paly, free on the App Store"; the hook goes in the title
+field, which is what shows on the FYP card. Instagram and Facebook posts
+end "free on iPhone, link in bio" plus `#studytips #studygram #collegelife
+#examprep`. The Facebook copies of 14–19 Dec first went out with only the
+caption's first line; they were edited on 14 Dec to match Instagram.
+
+**Hashtags must be real tags.** In TikTok Studio a typed `#tag` saves as
+plain text even though the editor looks the same. Type `#tag`, wait about
+3 s for the suggestion list, press Enter. That stores a tag with TikTok's
+id; check by reading the Draft.js editor state from the React fiber, not
+by looking. The web uploader returns no suggestion for `fyp`, so on 14 Dec
+an XHR hook on `/api/upload/challenge/sug/` put `{cha_name:'fyp',
+cid:'229207'}` at the top of the list (re-install it on every load of the
+upload page). In Business Suite, typing a tag opens a suggestion list too;
+click blank space to close it rather than pressing Enter, which picks the
+first suggestion.
 
 **Sounds.** Every TikTok has one. The first 15–20 Dec uploads went out
 silent, and TikTok refuses edits to scheduled posts ("Scheduled posts cannot
@@ -230,8 +248,7 @@ be edited"), so each was re-uploaded with a sound and the silent original
 deleted (restorable for 30 days under Activity center → Recently deleted).
 Pick the sound at upload; it can't be added later.
 
-**Unused on TikTok:** `quote-notes-text-me` (title idea: "no because why is
-my study app in here").
+**Unused on TikTok:** the three `vertical-*` files, by design (9:16).
 
 **Uploading.** Convert the PNGs to JPEG first
 (`ffmpeg -i in.png -q:v 2 out.jpg`). Eight explainer PNGs come to ~15 MB
@@ -260,6 +277,9 @@ Worked out the hard way on 14 Dec 2026.
   scheduled it can't be edited.
 - Scheduling needs a one-time consent the first time. The time picker
   works in 24-hour time.
+- Hashtags: pick each one from the suggestion list (see "Hashtags must be
+  real tags" above). A scheduled post can't be edited, so a wrong tag
+  means delete and re-upload.
 
 **Meta Business Suite**
 - Use this for Instagram. Business Suite composer → Post to → untick the
