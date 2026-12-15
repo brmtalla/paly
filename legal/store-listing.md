@@ -1,6 +1,6 @@
 # Paly - App Store Listing Copy
 
-## Version 1.1.0 — prepared in App Store Connect on 15 Dec 2026
+## Version 1.1.0 — build 20, submitted for review on 15 Dec 2026 (releases automatically after approval)
 
 Name, subtitle ("No more late nights."), keywords and description are
 unchanged from 1.0. Only these changed:
