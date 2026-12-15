@@ -248,6 +248,14 @@ be edited"), so each was re-uploaded with a sound and the silent original
 deleted (restorable for 30 days under Activity center → Recently deleted).
 Pick the sound at upload; it can't be added later.
 
+**Reels.** Four 28-second screen-recorded reels are ready in
+`marketing/reels/` (how they were made, captions and hooks in its README).
+They are not scheduled. On 15 Dec the browser's TikTok and Business Suite
+sessions had been switched to another business's accounts; one reel was
+scheduled there by mistake and deleted within minutes. **Before scheduling
+anything, check the account:** TikTok Studio's Posts list should show the
+Paly carousels; Business Suite's top bar should read Paly, not art4tomorrow.
+
 **Unused on TikTok:** the three `vertical-*` files, by design (9:16).
 
 **Uploading.** Convert the PNGs to JPEG first
