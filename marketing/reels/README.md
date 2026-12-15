@@ -1,6 +1,7 @@
 # Reels — recorded in the Android emulator
 
-Four 28-second reels, 1080×1920, made 15 Dec 2026. None are scheduled yet.
+Four 28-second reels, 1080×1920, made 15 Dec 2026. TikTok: A–D scheduled for
+15–18 Dec at 12:00 PM ET (sounds: Study Routine (Lofi), LoFi Study, Calm Lofi/Cafe/Study/Vlog, Lofi).
 
 | File | Hook (on screen, first 4 s) | Shows | End card |
 | ---- | --------------------------- | ----- | -------- |
@@ -14,8 +15,8 @@ The video tracks are silent. Add a sound on each platform when you upload
 
 Captions:
 - TikTok: hook as the first line, then "it's called Paly, free on the App Store",
-  then `#studytok #collegelife #studytips #examprep` plus one topical tag
-  (A: `#organicchemistry`), and `#fyp`. Pick every tag from the suggestion list.
+  then exactly five tags: `#studytok #collegelife #examprep #finalsweek #fyp`.
+  TikTok allows at most 5. Pick every tag from the suggestion list.
 - Instagram and Facebook: the hook, then "free on iPhone, link in bio
   #studytips #studygram #collegelife #examprep".
 
