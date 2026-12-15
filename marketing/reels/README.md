@@ -1,7 +1,13 @@
 # Reels — recorded in the Android emulator
 
-Four 28-second reels, 1080×1920, made 15 Dec 2026. TikTok: A–D scheduled for
-15–18 Dec at 12:00 PM ET (sounds: Study Routine (Lofi), LoFi Study, Calm Lofi/Cafe/Study/Vlog, Lofi).
+Four 28-second reels, 1080×1920, made 15 Dec 2026. A–D are scheduled for 15–18 Dec
+at 12:00 PM ET on TikTok, Instagram (palystudy) and the Facebook Page.
+
+- TikTok uses the silent files here plus a TikTok sound (Study Routine (Lofi),
+  LoFi Study, Calm Lofi/Cafe/Study/Vlog, Lofi).
+- Instagram/Facebook use `ig-fb/`, the same videos with an original lofi loop mixed in
+  (`tools/make_lofi.py`, synthesized, no samples). Business Suite can't schedule an
+  Instagram reel once you add its library audio, so the music has to be in the file.
 
 | File | Hook (on screen, first 4 s) | Shows | End card |
 | ---- | --------------------------- | ----- | -------- |
