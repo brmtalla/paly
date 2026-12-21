@@ -14,6 +14,12 @@ $sets = [ordered]@{
   'e' = @{ Name = 'rereading'; Count = 8 }
   'f' = @{ Name = 'leitner-box'; Count = 8 }
   'g' = @{ Name = 'how-it-works'; Count = 8 }
+  'h' = @{ Name = 'interleaving'; Count = 8 }
+  'i' = @{ Name = 'generation'; Count = 8 }
+  'j' = @{ Name = 'review-gap'; Count = 8 }
+  'k' = @{ Name = 'habit-66-days'; Count = 8 }
+  'l' = @{ Name = 'fresh-start'; Count = 8 }
+  'm' = @{ Name = 'week-one'; Count = 8 }
 }
 
 $sourceDir = $PSScriptRoot

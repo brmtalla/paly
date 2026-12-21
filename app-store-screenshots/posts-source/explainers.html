@@ -5,6 +5,12 @@
     e  re-reading vs testing yourself (Roediger & Karpicke, 2006)
     f  the Leitner box (1972) and spaced-repetition history
     g  how paly works, step by step
+    h  interleaving: shuffled practice (Rohrer & Taylor, 2007)
+    i  the generation effect (Slamecka & Graf, 1978)
+    j  how far apart to review (Cepeda et al., 2008)
+    k  habits take a median of 66 days, not 21 (Lally et al., 2010)
+    l  the fresh start effect (Dai, Milkman & Riis, 2014)
+    m  spring semester, week 1: five things, each from a study above
   Second generation of the social art, after the text-only carousels in
   index.html read as "what does this app even do?".
 
@@ -272,6 +278,82 @@
         padding: 28px 52px; border-radius: 999px;
       }
       .x-fine { margin-top: 26px; font-size: 26px; color: rgba(233,240,255,.5); font-weight: 500; }
+
+      /* ---------- sets H–M ---------- */
+      /* problem order: sorted vs shuffled */
+      .x-seq { margin-top: 48px; display: flex; flex-direction: column; gap: 34px; }
+      .x-sq-row b { display: block; font-size: 32px; font-weight: 800; margin-bottom: 16px; }
+      .x-sq-row b span { font-weight: 500; color: rgba(233,240,255,.6); font-size: 27px; margin-left: 14px; }
+      .x-sqs { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; }
+      .x-sq { aspect-ratio: 1; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; color: #0b1233; }
+      .x-sq.a { background: #6ee7d7; } .x-sq.b { background: #fbc54f; } .x-sq.c { background: #a5b4fc; } .x-sq.d { background: #f9a8d4; }
+
+      /* fill-in-the-blank cards */
+      .x-blanks { margin-top: 52px; display: flex; flex-direction: column; gap: 24px; }
+      .x-blank { display: flex; align-items: center; justify-content: space-between; gap: 26px; background: #fff; color: #0b1233; border-radius: 30px; padding: 30px 38px; box-shadow: 0 24px 60px rgba(2,6,28,.35); font-size: 58px; font-weight: 800; letter-spacing: -.02em; }
+      .tall .x-blank { padding: 40px 42px; font-size: 66px; }
+      .x-blank em { font-style: normal; font-size: 22px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #4f46e5; background: #eef0ff; padding: 8px 14px; border-radius: 999px; }
+      .x-blank i { font-style: normal; color: #9aa3c0; margin: 0 14px; }
+      .x-blank u { text-decoration: none; letter-spacing: .1em; color: #4f46e5; }
+
+      /* read vs generate */
+      .x-vs { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .x-vcol { background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.14); border-radius: 30px; padding: 30px 26px; }
+      .x-vcol h3 { font-size: 26px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(233,240,255,.6); margin-bottom: 20px; }
+      .x-vcol.win { border-color: rgba(110,231,215,.6); background: rgba(110,231,215,.1); }
+      .x-vcol.win h3 { color: #6ee7d7; }
+      .x-pair { background: #fff; color: #0b1233; border-radius: 18px; padding: 18px 20px; font-size: 34px; font-weight: 750; margin-bottom: 14px; white-space: nowrap; }
+      .tall .x-pair { padding: 24px 20px; font-size: 38px; margin-bottom: 18px; }
+      .x-pair i { font-style: normal; color: #9aa3c0; margin: 0 8px; }
+      .x-pair u { text-decoration: none; color: #4f46e5; letter-spacing: .1em; }
+
+      /* rule-of-thumb table */
+      .x-rule { margin-top: 44px; display: flex; flex-direction: column; gap: 16px; }
+      .tall .x-rule { gap: 22px; margin-top: 64px; }
+      .x-rrow { display: grid; grid-template-columns: 1.1fr 60px 1fr; align-items: center; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.12); border-radius: 26px; padding: 26px 32px; font-size: 36px; font-weight: 650; }
+      .tall .x-rrow { padding: 36px 34px; font-size: 40px; }
+      .x-rrow > span:nth-child(2) { text-align: center; color: #6ee7d7; font-weight: 800; }
+      .x-rrow b { color: #6ee7d7; font-weight: 800; }
+      .x-rrow.hd { background: none; border: none; padding: 0 32px; font-size: 22px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(233,240,255,.5); }
+
+      /* study → review → test */
+      .x-line { margin-top: 48px; display: flex; flex-direction: column; }
+      .tall .x-line { margin-top: 72px; }
+      .x-lnode { background: #fff; color: #0b1233; border-radius: 26px; padding: 22px 30px; display: flex; align-items: baseline; gap: 20px; box-shadow: 0 20px 50px rgba(2,6,28,.3); }
+      .x-lnode b { font-size: 40px; font-weight: 800; }
+      .x-lnode span { font-size: 28px; color: #6b7090; font-weight: 600; }
+      .x-lnode.amb { background: #fbc54f; } .x-lnode.amb span { color: #5c4300; }
+      .x-lgap { display: flex; align-items: center; gap: 26px; padding: 10px 0 10px 56px; }
+      .x-lgap i { flex: none; width: 6px; height: 76px; border-radius: 3px; background: repeating-linear-gradient(#6ee7d7 0 12px, transparent 12px 22px); }
+      .tall .x-lgap i { height: 130px; }
+      .x-lgap span { font-size: 32px; font-weight: 750; color: #6ee7d7; }
+
+      /* calendar */
+      .x-cal { margin-top: 44px; background: #fff; color: #0b1233; border-radius: 34px; padding: 28px 28px 32px; box-shadow: 0 30px 70px rgba(2,6,28,.4); }
+      .tall .x-cal { margin-top: 64px; padding: 36px 32px 40px; }
+      .x-cal h3 { font-size: 36px; font-weight: 800; margin: 0 8px 18px; display: flex; justify-content: space-between; align-items: baseline; }
+      .x-cal h3 span { color: #9aa3c0; font-weight: 700; font-size: 26px; }
+      .x-cgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+      .x-cgrid > div { height: 74px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #3b4366; background: #f3f5fb; }
+      .tall .x-cgrid > div { height: 112px; font-size: 32px; }
+      .x-cgrid > div.h { color: #9aa3c0; background: none; font-size: 22px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; height: 40px; }
+      .x-cgrid > div.o { background: none; }
+      .x-cgrid > div.m { background: #e6fbf8; color: #0b6b62; }
+      .x-cgrid > div.k { background: #fbc54f; color: #1a1300; }
+      .x-cgrid > div.r { background: #e5484d; color: #fff; }
+      .x-cgrid > div small { font-size: 15px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; margin-top: 2px; }
+      .tall .x-cgrid > div small { font-size: 17px; }
+      .x-key { display: flex; gap: 26px; margin: 20px 8px 0; font-size: 22px; font-weight: 700; color: #6b7090; }
+      .x-key span { display: flex; align-items: center; gap: 10px; }
+      .x-key i { width: 22px; height: 22px; border-radius: 6px; display: inline-block; }
+
+      /* checklist */
+      .x-check { margin-top: 48px; display: flex; flex-direction: column; gap: 16px; }
+      .tall .x-check { gap: 22px; margin-top: 70px; }
+      .x-check div { display: flex; gap: 24px; align-items: center; font-size: 35px; font-weight: 650; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.12); border-radius: 26px; padding: 24px 30px; }
+      .tall .x-check div { padding: 34px 32px; font-size: 39px; }
+      .x-check i { flex: none; width: 54px; height: 54px; border-radius: 16px; border: 3px solid #6ee7d7; display: flex; align-items: center; justify-content: center; font-style: normal; color: #072b2a; font-weight: 900; font-size: 30px; }
+      .x-check i.on { background: #6ee7d7; }
     </style>
   </head>
   <body>
@@ -791,6 +873,537 @@
 
       cta("g8", "your lectures, in daily pieces",
         ["upload your lecture slides", "get small reviews, spaced out", "quiz yourself before class"]);
+
+      /* ---------------- shared pieces for H–M ---------------- */
+
+      // A B C D = four kinds of problem. 12 in a row, sorted vs shuffled.
+      const SORTED = "AAABBBCCCDDD", SHUFFLED = "ACBDBADCDBCA";
+      const seq = (rows, style = "") =>
+        `<div class="x-seq" style="${style}">${rows
+          .map(([lbl, sub, s]) => `<div class="x-sq-row"><b>${lbl}<span>${sub}</span></b><div class="x-sqs">${[...s]
+            .map((c) => `<div class="x-sq ${c.toLowerCase()}">${c}</div>`).join("")}</div></div>`)
+          .join("")}</div>`;
+      const seqBoth = (style) => seq([
+        ["sorted", "one kind at a time, like a textbook chapter", SORTED],
+        ["shuffled", "kinds mixed together", SHUFFLED],
+      ], style);
+
+      function twoBars(items, ch = TALL ? 900 : 500) {
+        const cw = 912, B = 120, T = 90;
+        const y = (v) => T + (1 - v / 100) * (ch - T - B);
+        const gw = cw / items.length, bw = TALL ? 230 : 200;
+        let out = `<line x1="0" x2="${cw}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.25)" stroke-width="2"/>`;
+        items.forEach(([lbl, sub, v, c], i) => {
+          const cx = gw * i + gw / 2;
+          out += `<rect x="${cx - bw / 2}" y="${y(v)}" width="${bw}" height="${y(0) - y(v)}" rx="20" fill="${c}"/>
+            <text x="${cx}" y="${y(v) - 24}" text-anchor="middle" font-size="${TALL ? 76 : 64}" font-weight="800" fill="${c}">${v}%</text>
+            <text x="${cx}" y="${y(0) + 50}" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">${lbl}</text>
+            <text x="${cx}" y="${y(0) + 90}" text-anchor="middle" font-size="26" font-weight="600" fill="rgba(233,240,255,.6)">${sub}</text>`;
+        });
+        return `<svg viewBox="0 0 ${cw} ${ch}">${out}</svg>`;
+      }
+
+      const path = (arr) => "M" + arr.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" L");
+
+      // Lally et al. (2010) fit each person's habit with an asymptotic curve.
+      // Drawn for the median: 95% of the plateau at day 66.
+      function habitChart(ch = TALL ? 860 : 480) {
+        const cw = 912, L = 20, R = 20, T = 120, B = 100, max = 120;
+        const x = (d) => L + (d * (cw - L - R)) / max;
+        const y = (v) => T + (1 - v) * (ch - T - B);
+        const pts = [];
+        for (let d = 0; d <= max; d++) pts.push([x(d), y(1 - Math.exp(-d / 22))]);
+        const area = path(pts) + ` L${x(max)},${y(0)} L${x(0)},${y(0)} Z`;
+        const mark = (d, c, lbl, sub, dash) =>
+          `<line x1="${x(d)}" x2="${x(d)}" y1="${T - 96}" y2="${y(0)}" stroke="${c}" stroke-width="4" ${dash ? 'stroke-dasharray="10 10"' : ""}/>
+           <text x="${x(d) + 16}" y="${T - 62}" font-size="${TALL ? 36 : 32}" font-weight="800" fill="${c}">${lbl}</text>
+           <text x="${x(d) + 16}" y="${T - 26}" font-size="${TALL ? 25 : 23}" font-weight="600" fill="rgba(233,240,255,.62)">${sub}</text>`;
+        const ticks = [0, 30, 60, 90, 120]
+          .map((d) => `<text x="${x(d)}" y="${y(0) + 40}" text-anchor="middle" font-size="24" font-weight="700" fill="rgba(233,240,255,.55)">${d}</text>`)
+          .join("");
+        return `<svg viewBox="0 0 ${cw} ${ch}">
+          <defs><linearGradient id="ha" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6ee7d7" stop-opacity=".32"/><stop offset="1" stop-color="#6ee7d7" stop-opacity="0"/>
+          </linearGradient></defs>
+          <line x1="${L}" x2="${cw - R}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.2)" stroke-width="2"/>
+          <path d="${area}" fill="url(#ha)"/>
+          <path d="${path(pts)}" fill="none" stroke="#6ee7d7" stroke-width="7" stroke-linecap="round"/>
+          ${mark(21, "rgba(233,240,255,.55)", "21 days", "the myth", true)}
+          ${mark(66, "#fbc54f", "66 days", "the median", false)}
+          <circle cx="${x(66)}" cy="${y(1 - Math.exp(-3))}" r="13" fill="#fbc54f" stroke="#0e1a4e" stroke-width="4"/>
+          <text x="${x(max)}" y="${y(1 - Math.exp(-3)) + 62}" text-anchor="end" font-size="26" font-weight="800" fill="#6ee7d7">feels automatic</text>
+          ${ticks}
+          <text x="${(L + cw - R) / 2}" y="${y(0) + 84}" text-anchor="middle" font-size="24" font-weight="600" fill="rgba(233,240,255,.45)">days of doing it daily</text>
+        </svg>`;
+      }
+
+      // Illustrative: retention vs gap rises, peaks, then slides.
+      function gapCurve(ch = TALL ? 760 : 430) {
+        const cw = 912, L = 20, R = 20, T = 110, B = 100;
+        const x = (g) => L + g * (cw - L - R);
+        const y = (v) => T + (1 - v) * (ch - T - B);
+        const p = 0.28;
+        const f = (g) => (g < p ? 0.3 + 0.65 * Math.sin(((g / p) * Math.PI) / 2) : 0.95 - 0.55 * Math.pow((g - p) / (1 - p), 1.3));
+        const pts = [];
+        for (let g = 0; g <= 1.0001; g += 0.01) pts.push([x(g), y(f(g))]);
+        return `<svg viewBox="0 0 ${cw} ${ch}">
+          <line x1="${L}" x2="${cw - R}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.2)" stroke-width="2"/>
+          <line x1="${x(p)}" x2="${x(p)}" y1="${y(0.95) - 14}" y2="${y(0)}" stroke="rgba(251,197,79,.5)" stroke-width="3" stroke-dasharray="8 10"/>
+          <path d="${path(pts)}" fill="none" stroke="#6ee7d7" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="${x(p)}" cy="${y(0.95)}" r="15" fill="#fbc54f" stroke="#0e1a4e" stroke-width="4"/>
+          <text x="${x(p)}" y="${y(0.95) - 62}" text-anchor="middle" font-size="${TALL ? 38 : 34}" font-weight="800" fill="#fbc54f">sweet spot</text>
+          <text x="${x(p)}" y="${y(0.95) - 28}" text-anchor="middle" font-size="${TALL ? 26 : 24}" font-weight="600" fill="rgba(233,240,255,.7)">≈ 20% of the time to the test</text>
+          <text x="${x(0.02)}" y="${y(0) - 22}" font-size="28" font-weight="800" fill="rgba(233,240,255,.6)">too soon</text>
+          <text x="${x(0.98)}" y="${y(0) - 22}" text-anchor="end" font-size="28" font-weight="800" fill="rgba(233,240,255,.6)">too late</text>
+          <text x="${(L + cw - R) / 2}" y="${y(0) + 48}" text-anchor="middle" font-size="25" font-weight="600" fill="rgba(233,240,255,.5)">gap before you review →</text>
+        </svg>`;
+      }
+
+      function cal(title, sub, offset, days, marks, key = "") {
+        const hd = ["m", "t", "w", "t", "f", "s", "s"].map((d) => `<div class="h">${d}</div>`).join("");
+        let cells = "";
+        for (let i = 0; i < offset; i++) cells += `<div class="o"></div>`;
+        for (let d = 1; d <= days; d++) {
+          const m = marks[d];
+          const monday = (offset + d - 1) % 7 === 0;
+          const cls = m ? m[0] : monday && marks.mondays ? "m" : "";
+          cells += `<div class="${cls}">${d}${m && m[1] ? `<small>${m[1]}</small>` : ""}</div>`;
+        }
+        return `<div class="x-cal"><h3>${title}<span>${sub}</span></h3><div class="x-cgrid">${hd}${cells}</div>${key}</div>`;
+      }
+
+      const check = (rows, style = "") =>
+        `<div class="x-check" style="${style}">${rows.map(([on, t]) => `<div><i class="${on ? "on" : ""}">${on ? "✓" : ""}</i>${t}</div>`).join("")}</div>`;
+
+      const flat = (rows) => tiles(rows).replace('class="x-tiles"', 'class="x-tiles" style="margin-top:0"');
+
+      /* ---------------- carousel H — interleaving ---------------- */
+
+      POSTS.h1 = () => `
+        ${head("study science · 2007", 1, N)}
+        <h1>the practice that <span class="x-hl">felt worse</span> scored <span class="x-acc">3× higher</span> a week later</h1>
+        <p class="x-p">same math problems, two orders. the easy-feeling one lost.</p>
+        ${seqBoth(TALL ? "margin-top:90px" : "")}
+        ${foot}${swipe}`;
+
+      POSTS.h2 = () => `
+        ${head("the experiment", 2, N)}
+        <h2>students practised 4 kinds of problem. <span class="x-acc">only the order changed.</span></h2>
+        ${seqBoth(TALL ? "margin-top:90px" : "")}
+        <p class="x-src" style="margin-top:${TALL ? 60 : 34}px">Rohrer &amp; Taylor, <i>Instructional Science</i> (2007), experiment 2.
+        same problems, same number, same practice time.</p>
+        ${foot}`;
+
+      POSTS.h3 = () => `
+        ${head("during practice", 3, N)}
+        <h2>sorted <span class="x-amb">felt easier</span>, and got more right</h2>
+        <p class="x-p">when every problem is the same kind as the last one, you already know which formula to use.</p>
+        <div class="x-mid">
+          ${flat([
+            ["😌", "sorted", "same method, over and over. smooth."],
+            ["😣", "shuffled", "every problem starts with “wait, which one is this?”"],
+          ])}
+        </div>
+        ${foot}`;
+
+      POSTS.h4 = () => `
+        ${head("1 week later", 4, N)}
+        <h2>then the test: <span class="x-acc">63%</span> vs <span class="x-amb">20%</span></h2>
+        <div class="x-chart">${twoBars([
+          ["sorted", "felt easy", 20, "rgba(233,240,255,.6)"],
+          ["shuffled", "felt hard", 63, "#6ee7d7"],
+        ], TALL ? 900 : 700)}
+          <p class="x-src">Rohrer &amp; Taylor (2007). test score one week after practice.</p>
+        </div>
+        ${foot}`;
+
+      POSTS.h5 = () => `
+        ${head("why it works", 5, N)}
+        <h2>exams don't tell you <span class="x-acc">which chapter</span> a question is from</h2>
+        <div class="x-mid">
+          ${flat([
+            ["🧭", "picking the method is the skill", "sorted practice skips it. shuffled practice trains it."],
+            ["🔀", "side by side shows the difference", "you learn what makes each kind of problem that kind."],
+            ["🧠", "harder now, stickier later", "the struggle is the part that builds memory."],
+          ])}
+        </div>
+        ${foot}`;
+
+      POSTS.h6 = () => `
+        ${head("steal this", 6, N)}
+        <h2>shuffle your studying <span class="x-acc">on purpose</span></h2>
+        <div class="x-mid">
+          ${flat([
+            ["🃏", "mix your flashcards", "across chapters, not one deck at a time"],
+            ["📚", "old + new in every session", "a few problems from last week, every time"],
+            ["🙈", "hide the chapter title", "work out which method it is before you start"],
+          ])}
+        </div>
+        ${foot}`;
+
+      POSTS.h7 = () => `
+        ${head("so paly mixes it for you", 7, N, "#fbc54f")}
+        <h2>reviews from <span class="x-acc">every class</span>, spread across your week</h2>
+        <p class="x-p">upload each lecture once. the review pieces land on different days, so you switch subjects instead of grinding one.</p>
+        ${phone("study", `<div class="x-note" style="right:${TALL ? 0 : -10}px;top:-30px;transform:rotate(4deg)">takeaway · recall · flashcard</div>`, 2)}`;
+
+      cta("h8", "practice that's mixed up on purpose",
+        ["upload your lecture slides", "get reviews spread across the week", "quiz yourself before class"]);
+
+      /* ---------------- carousel I — the generation effect ---------------- */
+
+      POSTS.i1 = () => `
+        ${head("try this · 1978", 1, N)}
+        <h1>fill in the blanks <span class="x-acc">in your head</span></h1>
+        <p class="x-p">you'll remember these three words tomorrow better than if you'd just read them. here's the study.</p>
+        <div class="x-blanks">
+          <div class="x-blank"><span>rapid<i>→</i><u>f _ _ _</u></span><em>same meaning</em></div>
+          <div class="x-blank"><span>hot<i>→</i><u>c _ _ _</u></span><em>opposite</em></div>
+          <div class="x-blank"><span>save<i>→</i><u>c _ _ _</u></span><em>rhymes</em></div>
+        </div>
+        ${foot}${swipe}`;
+
+      POSTS.i2 = () => `
+        ${head("the experiment", 2, N)}
+        <h2>read the word, or <span class="x-acc">make it yourself</span></h2>
+        <div class="x-vs">
+          <div class="x-vcol"><h3>read group</h3>
+            <div class="x-pair">rapid<i>–</i>fast</div><div class="x-pair">hot<i>–</i>cold</div><div class="x-pair">save<i>–</i>cave</div></div>
+          <div class="x-vcol win"><h3>make group</h3>
+            <div class="x-pair">rapid<i>–</i><u>f___</u></div><div class="x-pair">hot<i>–</i><u>c___</u></div><div class="x-pair">save<i>–</i><u>c___</u></div></div>
+        </div>
+        <p class="x-p">same words for both. one group read finished pairs. the other filled in the missing word.</p>
+        <p class="x-src">Slamecka &amp; Graf, <i>Journal of Experimental Psychology</i> (1978). 5 experiments, 96 students.</p>
+        ${foot}`;
+
+      POSTS.i3 = () => `
+        ${head("the result", 3, N)}
+        <h2>making the word beat reading it. <span class="x-acc">in all five experiments.</span></h2>
+        <p class="x-p">the “make” group remembered more of the words, and was more sure of its answers.</p>
+        <div class="x-mid">
+          ${why("filling in a blank is a tiny act of recall. you had to go and get the word from your own memory, and that trip is what makes it stick.")}
+        </div>
+        ${foot}`;
+
+      POSTS.i4 = () => `
+        ${head("what it means for you", 4, N)}
+        <h2>highlighting is reading. <span class="x-amb">copying is reading.</span></h2>
+        <p class="x-p">your eyes can move across a page with nothing going in. producing an answer can't happen on autopilot.</p>
+        <div class="x-mid">
+          ${flat([
+            ["🖍", "highlight, re-read, copy", "you look at the answer"],
+            ["✍️", "answer, explain, fill in", "you make the answer"],
+          ])}
+        </div>
+        ${foot}`;
+
+      POSTS.i5 = () => `
+        ${head("steal this", 5, N)}
+        <h2>stop copying. <span class="x-acc">start filling in.</span></h2>
+        <div class="x-mid">
+          ${flat([
+            ["❓", "write notes as questions", "answer them tomorrow, without looking"],
+            ["🫣", "cover the definition", "say it out loud first, then check"],
+            ["🗣", "explain it in your own words", "where you get stuck is what to study"],
+          ])}
+        </div>
+        ${foot}`;
+
+      POSTS.i6 = () => `
+        ${head("so paly leaves blanks", 6, N, "#fbc54f")}
+        <h2>recall prompts make you <span class="x-acc">answer first</span></h2>
+        <p class="x-p">each lecture becomes prompts that ask before they tell. you make the answer, then check it.</p>
+        ${phone("chunks", `<div class="x-note" style="left:${TALL ? 0 : -10}px;top:-30px;transform:rotate(-4deg)">ask first, show second</div>`, -2)}`;
+
+      POSTS.i7 = () => `
+        ${head("before class", 7, N, "#fbc54f")}
+        <h2>then a 5-question quiz <span class="x-acc">from your own slides</span></h2>
+        <p class="x-p">another round of making the answer, right before you need it.</p>
+        ${phone("quiz", "", 2)}`;
+
+      cta("i8", "studying where you make the answers",
+        ["upload your lecture slides", "answer short recall prompts", "quiz yourself before class"]);
+
+      /* ---------------- carousel J — how far apart to review ---------------- */
+
+      POSTS.j1 = () => `
+        ${head("study science · 2008", 1, N)}
+        <h1><span class="x-acc">1,354 people</span> helped answer: how far apart should you review?</h1>
+        <p class="x-p">there's a rule of thumb, and it depends on when your test is.</p>
+        <div class="x-chart" style="opacity:.6">${gapCurve(TALL ? 700 : 360)}</div>
+        ${foot}${swipe}`;
+
+      POSTS.j2 = () => `
+        ${head("the experiment", 2, N)}
+        <h2>learn some facts. review them <span class="x-acc">once</span>. get tested.</h2>
+        <p class="x-p">the only thing that changed was the timing.</p>
+        <div class="x-line">
+          <div class="x-lnode"><b>study</b><span>learn the facts</span></div>
+          <div class="x-lgap"><i></i><span>gap: 20 min → 105 days</span></div>
+          <div class="x-lnode"><b>review</b><span>study them again</span></div>
+          <div class="x-lgap"><i></i><span>wait: 7 → 350 days</span></div>
+          <div class="x-lnode amb"><b>test</b><span>how much is left?</span></div>
+        </div>
+        <p class="x-src">Cepeda, Vul, Rohrer, Wixted &amp; Pashler, <i>Psychological Science</i> (2008).</p>
+        ${foot}`;
+
+      POSTS.j3 = () => `
+        ${head("the result", 3, N)}
+        <h2>the best gap was about <span class="x-acc">20%</span> of the time until the test</h2>
+        <p class="x-p">for tests a few weeks away. review too soon or too late and you remember less.</p>
+        <div class="x-chart" style="margin-top:10px">${gapCurve(TALL ? 760 : 580)}
+          <p class="x-src">shape drawn to illustrate, not the paper's data. for a test a year away the best gap fell to about 5%.</p>
+        </div>
+        ${foot}`;
+
+      POSTS.j4 = () => `
+        ${head("do the math", 4, N)}
+        <h2>exam in 5 weeks? <span class="x-acc">review about weekly.</span></h2>
+        <div class="x-rule">
+          <div class="x-rrow hd"><span>test is in</span><span></span><span>space reviews</span></div>
+          <div class="x-rrow"><span>1 week</span><span>→</span><b>~1 day apart</b></div>
+          <div class="x-rrow"><span>5 weeks</span><span>→</span><b>~1 week apart</b></div>
+          <div class="x-rrow"><span>10 weeks</span><span>→</span><b>~2 weeks apart</b></div>
+        </div>
+        <p class="x-p">rough numbers from the 20% rule. close enough beats not at all.</p>
+        ${foot}`;
+
+      POSTS.j5 = () => `
+        ${head("the catch", 5, N)}
+        <h2>it means reviewing <span class="x-amb">after you've half forgotten</span></h2>
+        <p class="x-p">that's the point: dragging it back out is what makes it last. it's also why nobody does it.</p>
+        <div class="x-mid">
+          ${flat([
+            ["📅", "nothing tells you when", "no deadline, so it never comes up"],
+            ["🤷", "it feels pointless", "you “know” it… until the test"],
+          ])}
+        </div>
+        ${foot}`;
+
+      POSTS.j6 = () => `
+        ${head("so paly keeps the calendar", 6, N, "#fbc54f")}
+        <h2>reviews land <span class="x-acc">days after</span> the lecture, not minutes</h2>
+        <p class="x-p">upload once. the pieces spread across the days before your next class.</p>
+        ${phone("chunks", `<div class="x-note" style="right:${TALL ? 10 : 0}px;top:-26px;transform:rotate(3deg)">day 1 → day 4, done for you</div>`)}`;
+
+      POSTS.j7 = () => `
+        ${head("every morning", 7, N, "#fbc54f")}
+        <h2>you open it and <span class="x-acc">today's review is there</span></h2>
+        <p class="x-p">no planner, no reminders to set. the spacing is already done.</p>
+        ${phone("today", "", -2)}`;
+
+      cta("j8", "the spacing, worked out for you",
+        ["upload your lecture slides", "get reviews spaced out", "quiz yourself before class"]);
+
+      /* ---------------- carousel K — the 66-day habit ---------------- */
+
+      POSTS.k1 = () => `
+        ${head("new year · real numbers", 1, N)}
+        <h1>it doesn't take 21 days to build a habit. it took a median of <span class="x-acc">66</span>.</h1>
+        <p class="x-p">and that's for stuff like drinking water. here's what the study found.</p>
+        <div class="x-chart" style="opacity:.6">${habitChart(TALL ? 700 : 380)}</div>
+        ${foot}${swipe}`;
+
+      POSTS.k2 = () => `
+        ${head("the study", 2, N)}
+        <h2><span class="x-acc">96 people</span> picked one new daily habit and tracked it for 12 weeks</h2>
+        <div class="x-mid">
+          ${flat([
+            ["🍎", "eat a piece of fruit with lunch", "a simple one"],
+            ["💧", "drink water after breakfast", "another simple one"],
+            ["🏋️", "50 sit-ups", "harder, and it took longer"],
+          ])}
+          <p class="x-src" style="margin-top:30px">Lally, van Jaarsveld, Potts &amp; Wardle, <i>European Journal of Social Psychology</i> (2010).
+          every day they rated how automatic it felt.</p>
+        </div>
+        ${foot}`;
+
+      POSTS.k3 = () => `
+        ${head("the result", 3, N)}
+        <h2>median: <span class="x-acc">66 days</span>. range: <span class="x-amb">18 to 254.</span></h2>
+        <div class="x-chart" style="margin-top:10px">${habitChart()}
+          <p class="x-src">curve drawn for the median person in the study. missing one day didn't set people back.</p>
+        </div>
+        ${foot}`;
+
+      POSTS.k4 = () => `
+        ${head("so where's 21 from?", 4, N)}
+        <h2>a <span class="x-amb">1960 self-help book</span>, not a study</h2>
+        <p class="x-p">a plastic surgeon wrote that patients took at least about three weeks to get used to a change. somewhere along the way it became “21 days to build a habit.”</p>
+        <div class="x-mid">
+          ${why("people quit on day 22 thinking they failed. they were a third of the way there.")}
+        </div>
+        ${foot}`;
+
+      POSTS.k5 = () => `
+        ${head("what actually helps", 5, N)}
+        <h2>same cue, <span class="x-acc">every day</span>, small enough to do</h2>
+        <div class="x-mid">
+          ${flat([
+            ["📍", "tie it to the same moment", "after lunch, on the bus, after your last class"],
+            ["🤏", "make it tiny", "simple habits got automatic faster"],
+            ["🔁", "a missed day is fine", "in the study, one slip didn't undo it"],
+          ])}
+        </div>
+        ${foot}`;
+
+      POSTS.k6 = () => `
+        ${head("so paly is the cue", 6, N, "#fbc54f")}
+        <h2>a review that <span class="x-acc">shows up at the same time</span> every day</h2>
+        <p class="x-p">pick your hours once. a couple of minutes of review arrives then. with pro it's a text.</p>
+        ${phone("imessage", "", -2)}`;
+
+      POSTS.k7 = () => `
+        ${head("do the math", 7, N, "#fbc54f")}
+        <h2>a semester is about <span class="x-acc">105 days</span>. plenty for 66.</h2>
+        <p class="x-p">start in week 1 and studying is automatic before spring break.</p>
+        ${phone("today", "", 2)}`;
+
+      cta("k8", "a study habit you don't have to remember",
+        ["upload your lecture slides", "pick your hours once", "get a small review every day"]);
+
+      /* ---------------- carousel L — the fresh start effect ---------------- */
+
+      const jan = (key) => cal("january 2027", "fresh starts", 4, 31,
+        { mondays: true, 1: ["k", "new year"], 12: ["k", "day 1"] },
+        key ? `<div class="x-key"><span><i style="background:#fbc54f"></i>big fresh start</span><span><i style="background:#e6fbf8;border:2px solid #6ee7d7"></i>new week</span></div>` : "");
+
+      POSTS.l1 = () => `
+        ${head("psychology · 2014", 1, N)}
+        <h1>there's a reason you want to start over <span class="x-acc">on january 1</span></h1>
+        <p class="x-p">it's called the fresh start effect. it's real. so is the part where it wears off.</p>
+        ${jan(true)}
+        ${foot}${swipe}`;
+
+      POSTS.l2 = () => `
+        ${head("the research", 2, N)}
+        <h2>gym visits and <span class="x-acc">“diet” searches</span> jump right after a fresh start</h2>
+        <div class="x-mid">
+          ${flat([
+            ["🗓", "a new year, month or week", "mondays count"],
+            ["🎂", "birthdays", "a new age feels like a new chapter"],
+            ["🎒", "a new semester", "students hit the gym after breaks"],
+          ])}
+          <p class="x-src" style="margin-top:30px">Dai, Milkman &amp; Riis, <i>Management Science</i> (2014): Google searches,
+          university gym visits, and sign-ups on a goal-setting site.</p>
+        </div>
+        ${foot}`;
+
+      POSTS.l3 = () => `
+        ${head("why it works", 3, N)}
+        <h2>a landmark lets you <span class="x-acc">file the old you away</span></h2>
+        <p class="x-p">last semester's cramming starts to feel like someone else's problem. that makes starting easier.</p>
+        <div class="x-mid">
+          ${why("the researchers' word for it: you put your past imperfections behind you. a clean page is easier to write on.")}
+        </div>
+        ${foot}`;
+
+      POSTS.l4 = () => `
+        ${head("the catch", 4, N)}
+        <h2>the motivation <span class="x-amb">fades</span>. the semester doesn't.</h2>
+        <p class="x-p">a fresh start gets you moving. it doesn't keep you moving. that's what a habit is for, and habits take weeks.</p>
+        <div class="x-mid">
+          ${flat([
+            ["⚡", "january 1", "full of plans"],
+            ["😐", "week 3", "the plans are a lot"],
+            ["📉", "week 7", "back to cramming"],
+          ])}
+        </div>
+        ${foot}`;
+
+      POSTS.l5 = () => `
+        ${head("use it right", 5, N)}
+        <h2>spend the motivation on <span class="x-acc">setup</span>, not on grinding</h2>
+        <div class="x-mid">
+          ${flat([
+            ["🛠", "build the system while you care", "the hard part should be done by week 2"],
+            ["🤏", "make the daily part tiny", "so it survives when the motivation doesn't"],
+            ["📆", "stack fresh starts", "jan 1, day 1 of class, every monday"],
+          ])}
+        </div>
+        ${foot}`;
+
+      POSTS.l6 = () => `
+        ${head("set it up once", 6, N, "#fbc54f")}
+        <h2>a few minutes in january. <span class="x-acc">it runs all semester.</span></h2>
+        <p class="x-p">add your classes, pick your hours, drop in the first lecture. paly handles the rest.</p>
+        ${phone("classes", "", 2)}`;
+
+      POSTS.l7 = () => `
+        ${head("then, every day", 7, N, "#fbc54f")}
+        <h2>it keeps going <span class="x-acc">after the motivation stops</span></h2>
+        <p class="x-p">small reviews from each lecture, spaced out, plus a quiz before class.</p>
+        ${phone("today", "", -2)}`;
+
+      cta("l8", "use the fresh start once. let it run.",
+        ["add your classes", "upload each lecture", "get small reviews every day"]);
+
+      /* ---------------- carousel M — spring semester, week 1 ---------------- */
+
+      const W1 = [
+        "put every exam date in your calendar",
+        "pick a daily study slot",
+        "review each lecture within a day",
+        "quiz yourself, don't re-read",
+        "mix subjects when you study",
+      ];
+      const w1list = (done) => check(W1.map((t, i) => [i < done, t]));
+
+      POSTS.m1 = () => `
+        ${head("spring semester", 1, N)}
+        <h1>5 things to do in <span class="x-acc">week 1</span> so you're not cramming in week 7</h1>
+        <p class="x-p">one afternoon. every one is backed by a study.</p>
+        ${w1list(0)}
+        ${foot}${swipe}`;
+
+      POSTS.m2 = () => `
+        ${head("1 of 5", 2, N)}
+        <h2>put every exam date in your calendar <span class="x-acc">today</span></h2>
+        <p class="x-p">they're all in the syllabus. you won't open it again until it's too late.</p>
+        ${cal("february", "from the syllabus", 0, 28, { 10: ["r", "quiz"], 18: ["r", "exam"], 25: ["r", "midterm"] })}
+        ${foot}`;
+
+      POSTS.m3 = () => `
+        ${head("2 of 5", 3, N)}
+        <h2>pick a <span class="x-acc">daily slot</span>, not a study day</h2>
+        <p class="x-p">15 minutes after your last class beats a 3-hour sunday.</p>
+        ${week()}
+        ${foot}`;
+
+      POSTS.m4 = () => `
+        ${head("3 of 5", 4, N)}
+        <h2>review each lecture <span class="x-acc">within a day</span></h2>
+        <p class="x-p">the forgetting curve drops hardest in the first 24 hours.</p>
+        <div class="x-chart" style="margin-top:10px">${forgettingChart(TALL ? 860 : 480)}
+          <p class="x-src">Ebbinghaus (1885), replicated by Murre &amp; Dros (2015).</p>
+        </div>
+        ${foot}`;
+
+      POSTS.m5 = () => `
+        ${head("4 of 5", 5, N)}
+        <h2><span class="x-acc">quiz yourself</span> instead of re-reading</h2>
+        <p class="x-p">a week later: 61% remembered vs 40%.</p>
+        <div class="x-chart" style="margin-top:10px">${barsChart(true)}
+          <p class="x-src">Roediger &amp; Karpicke (2006).</p>
+        </div>
+        ${foot}`;
+
+      POSTS.m6 = () => `
+        ${head("5 of 5", 6, N)}
+        <h2><span class="x-acc">mix subjects</span> when you study</h2>
+        <p class="x-p">shuffled practice scored 63% vs 20% a week later.</p>
+        ${seqBoth(TALL ? "margin-top:90px" : "")}
+        <p class="x-src" style="margin-top:${TALL ? 60 : 30}px">Rohrer &amp; Taylor (2007).</p>
+        ${foot}`;
+
+      POSTS.m7 = () => `
+        ${head("or let paly do 3, 4 and 5", 7, N, "#fbc54f")}
+        <h2>upload each lecture. <span class="x-acc">the reviews and quizzes come to you.</span></h2>
+        <p class="x-p">spaced out across the week, from every class, with a quiz before the next one.</p>
+        ${phone("classDetail", "", 2)}`;
+
+      cta("m8", "week 1, done in one afternoon",
+        ["add your classes", "upload your first lecture", "get small reviews every day"]);
 
       /* ---------------- render ---------------- */
       const key = params.get("post") || "d1";
