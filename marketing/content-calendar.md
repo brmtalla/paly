@@ -64,6 +64,12 @@ powershell -ExecutionPolicy Bypass -File app-store-screenshots/posts-source/expo
 | `explainer-e-rereading-1..8` | feed + tall | Roediger & Karpicke 2006: re-reading vs recall |
 | `explainer-f-leitner-box-1..8` | feed + tall | the 1972 Leitner box, 1885 → now timeline |
 | `explainer-g-how-it-works-1..8` | feed + tall | six steps from upload to quiz, one app screen each |
+| `explainer-h-interleaving-1..8` | feed + tall | mixed practice felt worse, scored ~3× higher a week later |
+| `explainer-i-generation-1..8` | feed + tall | the generation effect: you remember what you make |
+| `explainer-j-review-gap-1..8` | feed + tall | how far apart to space reviews for a given exam date |
+| `explainer-k-habit-66-days-1..8` | feed + tall | Lally 2010: a median of 66 days, not 21 |
+| `explainer-l-fresh-start-1..8` | feed + tall | the fresh-start effect, and why it fades by week 3 |
+| `explainer-m-week-one-1..8` | feed + tall | five week-1 jobs so week 7 isn't a cram |
 
 The explainers come from `posts-source/explainers.html` and
 `export-explainers.ps1` (`-Only e` for one set, `-Slides e1,f6` for single
@@ -213,7 +219,44 @@ Nothing here has been published yet.
 | Mon 21 Dec | `quote-tuesday` ♫ *So Fresh, So Clean* (Outkast) | explainer E (re-reading) | explainer E (re-reading) |
 | Tue 22 Dec | `quote-night-before` ♫ *Oh No* (Kreepa) | explainer F (Leitner box) | explainer F (Leitner box) |
 | Wed 23 Dec | explainer F (Leitner box) ♫ *Snowman* (Sia) | explainer G (how it works) | explainer G (how it works) |
-| Thu 24 Dec | explainer G (how it works) ♫ *Lovely Day* (Bill Withers) | — | — |
+| Thu 24 Dec | explainer G (how it works) ♫ *Lovely Day* (Bill Withers) | explainer H (interleaving) | explainer H (interleaving) |
+
+### Winter break, 24 Dec – 3 Jan
+
+Scheduled 21 Dec 2026, all at **5:00 PM Eastern**. Instagram and Facebook
+alternate carousels and the explainer reels (`marketing/reels/ig-fb/`,
+music baked in). Reel M is spare.
+
+| Date | TikTok | Instagram + Facebook |
+| ---- | ------ | -------------------- |
+| Thu 24 Dec | explainer G (above) | explainer H (interleaving) |
+| Fri 25 Dec | explainer H (interleaving) | explainer I (generation) |
+| Sat 26 Dec | explainer I (generation) | explainer J (review gap) |
+| Sun 27 Dec | explainer J (review gap) | reel H |
+| Mon 28 Dec | explainer K (66 days) | reel I |
+| Tue 29 Dec | explainer L (fresh start) | reel J |
+| Wed 30 Dec | explainer M (week one) | explainer K (66 days) |
+| Thu 31 Dec | *queue after 21 Dec* | reel K |
+| Fri 1 Jan | *queue after 22 Dec* | explainer L (fresh start) |
+| Sat 2 Jan | *queue after 23 Dec* | reel L |
+| Sun 3 Jan | *queue after 24 Dec* | explainer M (week one) |
+
+The TikTok column is planned, not scheduled yet: on 22 Dec the browser's
+TikTok session was on another business's account (Equippd). TikTok Studio only
+schedules 10 days ahead, so 31 Dec onward can't go in before 21–24 Dec.
+Winter-break TikToks swap `#finalsweek` for `#springsemester`:
+`#studytok #collegelife #examprep #springsemester #fyp`.
+
+TikTok titles (the hook) and descriptions for H–M:
+
+| Set | Title | Description, before the tags |
+| --- | ----- | ---------------------------- |
+| H | the practice that felt worse scored 3x higher a week later | same problems, shuffled instead of sorted. it's called Paly, free on the App Store |
+| I | you remember what you make, not what you read | answer first, then check. it's called Paly, free on the App Store |
+| J | exam in 5 weeks? review about once a week | the spacing, worked out for you. it's called Paly, free on the App Store |
+| K | it doesn't take 21 days to build a habit | in the study it took a median of 66. it's called Paly, free on the App Store |
+| L | there's a reason you want to start over on january 1 | and a reason it wears off by week 3. it's called Paly, free on the App Store |
+| M | 5 things to do in week 1 so you're not cramming in week 7 | one afternoon, each backed by a study. it's called Paly, free on the App Store |
 
 On 14 Dec the two single-image TikToks that repeated the day before's hook
 (`vertical-no-deadline` on 16 Dec, `vertical-47-slides` on 20 Dec) were
@@ -248,10 +291,10 @@ be edited"), so each was re-uploaded with a sound and the silent original
 deleted (restorable for 30 days under Activity center → Recently deleted).
 Pick the sound at upload; it can't be added later.
 
-**Reels.** Four 28-second screen-recorded reels are ready in
+**Reels.** Screen-recorded reels A–D and explainer reels H–M are in
 `marketing/reels/` (how they were made, captions and hooks in its README).
-They are not scheduled. On 15 Dec the browser's TikTok and Business Suite
-sessions had been switched to another business's accounts; one reel was
+A–D ran 15–18 Dec; H–L are in the winter-break table above. On 15 Dec
+the browser's TikTok and Business Suite sessions had been switched to another business's accounts; one reel was
 scheduled there by mistake and deleted within minutes. **Before scheduling
 anything, check the account:** TikTok Studio's Posts list should show the
 Paly carousels; Business Suite's top bar should read Paly, not art4tomorrow.

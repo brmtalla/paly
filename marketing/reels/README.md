@@ -1,6 +1,6 @@
 # Reels — recorded in the Android emulator
 
-Four 28-second reels, 1080×1920, made 15 Dec 2026. A–D are scheduled for 15–18 Dec
+Four 28-second screen-recorded reels (A–D), 1080×1920, made 15 Dec 2026. A–D are scheduled for 15–18 Dec
 at 12:00 PM ET on TikTok, Instagram (palystudy) and the Facebook Page.
 
 - TikTok uses the silent files here plus a TikTok sound (Study Routine (Lofi),
@@ -25,6 +25,22 @@ Captions:
   TikTok allows at most 5. Pick every tag from the suggestion list.
 - Instagram and Facebook: the hook, then "free on iPhone, link in bio
   #studytips #studygram #collegelife #examprep".
+
+## Explainer reels H–M
+
+Six 24–25 s reels made 20 Dec 2026 from the H–M explainer carousels: four
+feed slides with a slow push-in, one real app clip cut from the emulator
+recordings (with a caption pill), then an end card, joined with short
+crossfades. Built by `tools/build_explainer_reel.py <workdir> [H I ...]`;
+the cut list for each reel is the `REELS` table at the top of the script.
+
+- `paly-reel-H..M.mp4`: silent audio track, for TikTok (add a sound at upload).
+- `ig-fb/paly-reel-H..M.mp4`: the same with the lofi loop, for Instagram and Facebook.
+
+Scheduled on Instagram and Facebook at 5:00 PM ET: H 27 Dec, I 28 Dec, J 29 Dec,
+K 31 Dec, L 2 Jan. M is spare. Captions are the hook, then "free on iPhone,
+link in bio #studytips #studygram #collegelife #examprep". Over winter break
+TikTok swaps `#finalsweek` for `#springsemester`.
 
 ## How they were made
 
