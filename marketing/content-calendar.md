@@ -225,27 +225,35 @@ Nothing here has been published yet.
 
 Scheduled 21 Dec 2026, all at **5:00 PM Eastern**. Instagram and Facebook
 alternate carousels and the explainer reels (`marketing/reels/ig-fb/`,
-music baked in). Reel M is spare.
+music baked in). Reel M is spare on Instagram and Facebook.
 
 | Date | TikTok | Instagram + Facebook |
 | ---- | ------ | -------------------- |
 | Thu 24 Dec | explainer G (above) | explainer H (interleaving) |
-| Fri 25 Dec | explainer H (interleaving) | explainer I (generation) |
-| Sat 26 Dec | explainer I (generation) | explainer J (review gap) |
-| Sun 27 Dec | explainer J (review gap) | reel H |
-| Mon 28 Dec | explainer K (66 days) | reel I |
-| Tue 29 Dec | explainer L (fresh start) | reel J |
-| Wed 30 Dec | explainer M (week one) | explainer K (66 days) |
-| Thu 31 Dec | *queue after 21 Dec* | reel K |
-| Fri 1 Jan | *queue after 22 Dec* | explainer L (fresh start) |
-| Sat 2 Jan | *queue after 23 Dec* | reel L |
-| Sun 3 Jan | *queue after 24 Dec* | explainer M (week one) |
+| Fri 25 Dec | explainer H (interleaving) ♫ *All I Want for Christmas Is You* (Mariah Carey) | explainer I (generation) |
+| Sat 26 Dec | explainer I (generation) ♫ *Espresso* (Sabrina Carpenter) | explainer J (review gap) |
+| Sun 27 Dec | explainer J (review gap) ♫ *Pink + White* (Frank Ocean) | reel H |
+| Mon 28 Dec | explainer K (66 days) ♫ *Good Days* (SZA) | reel I |
+| Tue 29 Dec | explainer L (fresh start) ♫ *New Year's Day* (Taylor Swift) | reel J |
+| Wed 30 Dec | explainer M (week one) ♫ *Here Comes The Sun – 2019 Mix* (The Beatles) | explainer K (66 days) |
+| Thu 31 Dec | reel L (fresh start) ♫ *Celebration* (Kool & The Gang) | reel K |
+| Fri 1 Jan | reel K (66 days) ♫ *Feeling Good* (Michael Bublé) | explainer L (fresh start) |
+| Sat 2 Jan | reel M (week one) ♫ *Eye of the Tiger* (Survivor) | reel L |
+| Sun 3 Jan | *queue on or after 24 Dec* | explainer M (week one) |
 
-The TikTok column is planned, not scheduled yet: on 22 Dec the browser's
-TikTok session was on another business's account (Equippd). TikTok Studio only
-schedules 10 days ahead, so 31 Dec onward can't go in before 21–24 Dec.
-Winter-break TikToks swap `#finalsweek` for `#springsemester`:
+TikTok 25 Dec – 2 Jan was scheduled 22–23 Dec, once the browser's TikTok
+session was switched back from Equippd to Paly. TikTok Studio only schedules
+10 days ahead, so 3 Jan can't go in before 24 Dec. The TikTok reels use the
+carousel's hook as line 1 and its description as line 2. A video's sound is
+added in the editor (Sounds → search → + → Save), so the post shows as
+"Original sound - Paly" with the song mixed in. Winter-break TikToks swap
+`#finalsweek` for `#springsemester`:
 `#studytok #collegelife #examprep #springsemester #fyp`.
+
+If a tag's suggestion list never appears, Enter inserts a newline and the
+tag stays plain text. Backspace one letter and retype it to refetch the
+list. Don't use the "History" chips under the caption: they insert the tag
+without TikTok's hashtag ID.
 
 TikTok titles (the hook) and descriptions for H–M:
 
