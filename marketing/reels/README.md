@@ -40,7 +40,7 @@ the cut list for each reel is the `REELS` table at the top of the script.
 Scheduled on Instagram and Facebook at 5:00 PM ET: H 27 Dec, I 28 Dec, J 29 Dec,
 K 31 Dec, L 2 Jan. M is spare there. On TikTok, also at 5:00 PM ET: L 31 Dec
 (*Celebration*), K 1 Jan (*Feeling Good*), M 2 Jan (*Eye of the Tiger*), with
-the carousel's hook on line 1 and its description on line 2. Captions are the hook, then "free on iPhone,
+the carousel's hook on line 1 and its description on line 2. Instagram and Facebook captions are the hook, then "free on iPhone,
 link in bio #studytips #studygram #collegelife #examprep". Over winter break
 TikTok swaps `#finalsweek` for `#springsemester`.
 
