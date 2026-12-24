@@ -57,10 +57,10 @@ export default function Footer() {
                 Discord
               </a>
             ) : null}
-            <a href="/privacy-policy.html" className="transition-colors duration-200 hover:text-paly-700">
+            <a href="/privacy" className="transition-colors duration-200 hover:text-paly-700">
               Privacy
             </a>
-            <a href="/terms-of-service.html" className="transition-colors duration-200 hover:text-paly-700">
+            <a href="/terms" className="transition-colors duration-200 hover:text-paly-700">
               Terms
             </a>
           </div>
