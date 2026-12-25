@@ -268,6 +268,22 @@ eas submit --platform ios
 eas submit --platform android
 ```
 
+## Over-the-air updates
+
+Screen, text and logic fixes can reach phones without App Store review, on any
+iOS build made after 25 Dec 2026 (the first ones that include `expo-updates`).
+
+```bash
+npm run update:ios -- --message "what changed"
+```
+
+- Publish with that script. A bare `eas update` reads the local `.env`, which
+  holds RevenueCat Test Store keys.
+- Native changes (a new native package or permission, an Expo SDK upgrade) need
+  a store build. Bump `version` in `app.config.ts` first, so older builds don't
+  receive JavaScript they can't run.
+- Phones download an update when the app opens and use it the next time.
+
 ## Supabase Deployment
 
 ### Deploy Edge Functions

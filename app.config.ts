@@ -137,6 +137,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   orientation: 'portrait',
   icon: './assets/icon.png',
   scheme: 'paly',
+  // Over-the-air JavaScript updates. A build only takes updates published for
+  // its own version, so bump `version` whenever native code changes.
+  updates: {
+    url: 'https://u.expo.dev/3d334eca-64a1-40b3-89a7-569d42c5834a',
+  },
+  runtimeVersion: { policy: 'appVersion' },
   userInterfaceStyle: 'automatic',
   newArchEnabled: true,
   // The brand mark is navy-on-white, so it needs a white field — the previous

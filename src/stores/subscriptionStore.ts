@@ -32,11 +32,17 @@ const rcConfig = Constants.expoConfig?.extra?.revenueCat as
   | { iosKey?: string; androidKey?: string }
   | undefined;
 
-export const RC_API_KEY = Platform.select({
+const platformKey = Platform.select({
   ios: rcConfig?.iosKey,
   android: rcConfig?.androidKey,
   default: rcConfig?.iosKey ?? rcConfig?.androidKey,
 });
+
+// An over-the-air update published without `--environment production` picks up
+// the local .env, which holds Test Store keys. The SDK closes a release app
+// that is given one, so a release treats it as no key at all.
+export const RC_API_KEY =
+  !__DEV__ && platformKey?.startsWith('test_') ? undefined : platformKey;
 
 interface SubscriptionState {
   isPro: boolean;

@@ -18,6 +18,7 @@
     },
     "preview": {
       "distribution": "internal",
+      "channel": "preview",
       "ios": {
         "simulator": false
       },
@@ -28,6 +29,7 @@
     },
     "production": {
       "autoIncrement": true,
+      "channel": "production",
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://eftafqxzqijsueviocsv.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmdGFmcXh6cWlqc3VldmlvY3N2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY3OTc4MjIsImV4cCI6MjA4MjM3MzgyMn0.vHbK0Wc_tT2WJbqZevZjY2v41Wr0RC7MQTNmJ9czLNo"
