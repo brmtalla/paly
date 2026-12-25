@@ -11,6 +11,7 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const tabBarWidth = Math.min(width - SPACING.xl, LAYOUT.tabBarMaxWidth);
   const tabBarBottom = Math.max(insets.bottom, SPACING.md);
+  const tabBarInset = (width - tabBarWidth) / 2;
   const tabBarHeight = Math.min(88, Math.max(68, 52 + fontScale * 16));
 
   return (
@@ -24,9 +25,10 @@ export default function TabsLayout() {
           position: 'absolute',
           backgroundColor: colors.card,
           borderTopWidth: 0,
-          width: tabBarWidth,
           height: tabBarHeight,
-          left: (width - tabBarWidth) / 2,
+          // React Navigation pins the bar with start/end: 0, which beat left/right.
+          start: tabBarInset,
+          end: tabBarInset,
           bottom: tabBarBottom,
           paddingTop: SPACING.sm,
           paddingBottom: SPACING.sm,
